@@ -3,19 +3,15 @@
 # Copyright (C) 2018-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="libXfont2"
-PKG_VERSION="2.0.3"
-PKG_SHA256="0e8ab7fd737ccdfe87e1f02b55f221f0bd4503a1c5f28be4ed6a54586bac9c4e"
-PKG_ARCH="any"
-PKG_LICENSE="OSS"
-PKG_SITE="http://www.X.org"
-PKG_URL="http://xorg.freedesktop.org/archive/individual/lib/$PKG_NAME-$PKG_VERSION.tar.bz2"
+PKG_VERSION="2.0.9"
+PKG_SHA256="f042a370666815e7b941e9b7019024755bd1c6c2954afbfa515af378251799e2"
+PKG_LICENSE="MIT AND BSD-4-Clause AND BSD-2-Clause AND HPND-sell-variant"
+PKG_SITE="https://www.X.org"
+PKG_URL="https://xorg.freedesktop.org/archive/individual/lib/${PKG_NAME}-${PKG_VERSION}.tar.xz"
 PKG_DEPENDS_TARGET="toolchain util-macros xtrans freetype libfontenc"
-PKG_SECTION="x11/lib"
-PKG_SHORTDESC="libxfont: X font Library"
 PKG_LONGDESC="X font Library"
 
-PKG_CONFIGURE_OPTS_TARGET="--enable-static --disable-shared \
-                           --disable-ipv6 \
+PKG_CONFIGURE_OPTS_TARGET="--disable-ipv6 \
                            --enable-freetype \
                            --enable-builtins \
                            --disable-pcfformat \
@@ -24,3 +20,7 @@ PKG_CONFIGURE_OPTS_TARGET="--enable-static --disable-shared \
                            --enable-fc \
                            --with-gnu-ld \
                            --without-xmlto"
+
+post_configure_target() {
+  libtool_remove_rpath libtool
+}

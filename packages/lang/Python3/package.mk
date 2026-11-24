@@ -1,49 +1,50 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 # Copyright (C) 2017-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="Python3"
-PKG_VERSION="3.6.3"
-PKG_SHA256="cda7d967c9a4bfa52337cdf551bcc5cff026b6ac50a8834e568ce4a794ca81da"
-PKG_ARCH="any"
-PKG_LICENSE="OSS"
-PKG_SITE="http://www.python.org/"
-PKG_URL="http://www.python.org/ftp/python/$PKG_VERSION/${PKG_NAME::-1}-$PKG_VERSION.tar.xz"
-PKG_SOURCE_DIR="${PKG_NAME::-1}-$PKG_VERSION*"
-PKG_DEPENDS_HOST="zlib:host bzip2:host"
-PKG_DEPENDS_TARGET="toolchain sqlite expat zlib bzip2 openssl Python3:host readline ncurses"
-PKG_SECTION="lang"
-PKG_SHORTDESC="python3: The Python3 programming language"
-PKG_LONGDESC="Python3 is an interpreted object-oriented programming language, and is often compared with Tcl, Perl, Java or Scheme."
-
-PKG_PYTHON_VERSION=python3.6
-
+# When changing PKG_VERSION remember to sync PKG_PYTHON_VERSION!
+PKG_VERSION="3.14.10"
+PKG_SHA256="de414a57119abef52784d8993e341d53aed635fc2b05c2607d9f98a2c5b72032"
+PKG_LICENSE="PSF-2.0"
+PKG_SITE="https://www.python.org/"
+PKG_URL="https://www.python.org/ftp/python/${PKG_VERSION}/${PKG_NAME::-1}-${PKG_VERSION}.tar.xz"
+PKG_DEPENDS_HOST="zlib:host bzip2:host libffi:host mpdecimal:host util-linux:host autoconf-archive:host openssl:host"
+PKG_DEPENDS_TARGET="autotools:host gcc:host Python3:host sqlite expat zlib bzip2 xz openssl libffi readline mpdecimal ncurses util-linux"
+PKG_LONGDESC="Python3 is an interpreted object-oriented programming language."
+PKG_BUILD_FLAGS="-cfg-libs -cfg-libs:host"
 PKG_TOOLCHAIN="autotools"
+
+PKG_PYTHON_VERSION="python3.14"
 
 PKG_CONFIGURE_OPTS_HOST="ac_cv_prog_HAS_HG=/bin/false
                          ac_cv_prog_SVNVERSION=/bin/false
+                         py_cv_module_unicodedata=yes
+                         py_cv_module__bz2=n/a
+                         py_cv_module__codecs_cn=n/a
+                         py_cv_module__codecs_hk=n/a
+                         py_cv_module__codecs_iso2022=n/a
+                         py_cv_module__codecs_jp=n/a
+                         py_cv_module__codecs_kr=n/a
+                         py_cv_module__codecs_tw=n/a
+                         py_cv_module__decimal=n/a
+                         py_cv_module__lzma=n/a
+                         py_cv_module_nis=n/a
+                         py_cv_module_ossaudiodev=n/a
+                         py_cv_module__dbm=n/a
+                         py_cv_module__gdbm=n/a
                          --disable-pyc-build
-                         --disable-ossaudiodev
                          --disable-sqlite3
-                         --disable-codecs-cjk
-                         --disable-nis
-                         --enable-unicodedata
-                         --enable-openssl
-                         --disable-readline
-                         --disable-bzip2
-                         --enable-zlib
-                         --disable-xz
+                         --without-readline
                          --disable-tk
                          --disable-curses
                          --disable-pydoc
                          --disable-test-modules
-                         --enable-lib2to3
                          --disable-idle3
-                         --without-cxx-main
                          --with-expat=builtin
-                         --with-libmpdec=none
                          --with-doc-strings
                          --without-pymalloc
-                         --without-ensurepip
+                         --with-ensurepip=no
+                         --enable-shared
 "
 
 PKG_CONFIGURE_OPTS_TARGET="ac_cv_prog_HAS_HG=/bin/false
@@ -58,69 +59,84 @@ PKG_CONFIGURE_OPTS_TARGET="ac_cv_prog_HAS_HG=/bin/false
                            ac_cv_buggy_getaddrinfo=no
                            ac_cv_header_bluetooth_bluetooth_h=no
                            ac_cv_header_bluetooth_h=no
+                           py_cv_module_unicodedata=yes
+                           py_cv_module__codecs_cn=n/a
+                           py_cv_module__codecs_hk=n/a
+                           py_cv_module__codecs_iso2022=n/a
+                           py_cv_module__codecs_jp=n/a
+                           py_cv_module__codecs_kr=n/a
+                           py_cv_module__codecs_tw=n/a
+                           py_cv_module__decimal=n/a
+                           py_cv_module_nis=n/a
+                           py_cv_module_ossaudiodev=n/a
+                           py_cv_module__dbm=n/a
                            --disable-pyc-build
-                           --disable-ossaudiodev
                            --enable-sqlite3
-                           --disable-codecs-cjk
-                           --disable-nis
-                           --enable-unicodedata
-                           --enable-openssl
-                           --enable-readline
-                           --enable-bzip2
-                           --enable-zlib
-                           --disable-xz
+                           --with-readline
                            --disable-tk
                            --enable-curses
                            --disable-pydoc
                            --disable-test-modules
-                           --disable-lib2to3
                            --disable-idle3
-                           --without-cxx-main
                            --with-expat=system
-                           --with-libmpdec=none
                            --with-doc-strings
+                           --with-lto
                            --without-pymalloc
                            --without-ensurepip
-                           --with-threads
                            --enable-ipv6
+                           --with-build-python=${TOOLCHAIN}/bin/python
+                           --enable-shared
 "
 
-post_unpack() {
-  # This is needed to make sure the Python build process doesn't try to
-  # regenerate those files with the pgen program. Otherwise, it builds
-  # pgen for the target, and tries to run it on the host.
-    touch $PKG_BUILD/Include/graminit.h
-    touch $PKG_BUILD/Python/graminit.c
+pre_configure_host() {
+  # control patch Python3-0300-generate-legacy-pyc-bytecode
+  # this needs to be set when building host based py file
+  # do not set this for py compiles being done for target use
+  export DONT_BUILD_LEGACY_PYC=1
+}
+
+post_make_host() {
+  # python distutils per default adds -L${LIBDIR} when linking binary extensions
+  sed -e "s|^ 'LIBDIR':.*| 'LIBDIR': '/usr/lib',|g" -i $(find ${PKG_BUILD}/.${HOST_NAME} -not -path '*/__pycache__/*' -name '_sysconfigdata__*.py')
 }
 
 post_makeinstall_host() {
-  rm -f $TOOLCHAIN/bin/python*-config
-  rm -f $TOOLCHAIN/bin/smtpd.py*
-  rm -f $TOOLCHAIN/bin/pyvenv
-  rm -f $TOOLCHAIN/bin/pydoc*
+  ln -sf ${PKG_PYTHON_VERSION} ${TOOLCHAIN}/bin/python
 
-  rm -fr $PKG_BUILD/.$HOST_NAME/build/temp.*
+  rm -fr ${PKG_BUILD}/.${HOST_NAME}/build/temp.*
+}
 
-  cp $PKG_BUILD/Tools/scripts/reindent.py $TOOLCHAIN/lib/$PKG_PYTHON_VERSION
+post_make_target() {
+  # fix sysconfig paths for cross compiling
+  PKG_SYSCONFIG_FILE=$(find ${PKG_BUILD}/.${TARGET_NAME} -not -path '*/__pycache__/*' -name '_sysconfigdata__*.py')
+  sed -e "s,\([\'|\ ]\)/usr/include,\1${SYSROOT_PREFIX}/usr/include,g" -i ${PKG_SYSCONFIG_FILE}
+  sed -e "s,\([\'|\ ]\)/usr/lib,\1${SYSROOT_PREFIX}/usr/lib,g" -i ${PKG_SYSCONFIG_FILE}
+}
+
+pre_configure_target() {
+  export PYTHON_MODULES_INCLUDE="${TARGET_INCDIR}"
+  export PYTHON_MODULES_LIB="${TARGET_LIBDIR}"
+  export DISABLED_EXTENSIONS="${PKG_PY_DISABLED_MODULES}"
 }
 
 post_makeinstall_target() {
-  rm -fr $PKG_BUILD/.$TARGET_NAME/build/temp.*
+  ln -sf ${PKG_PYTHON_VERSION} ${INSTALL}/usr/bin/python
 
-  PKG_INSTALL_PATH_LIB=$INSTALL/usr/lib/$PKG_PYTHON_VERSION
+  rm -fr ${PKG_BUILD}/.${TARGET_NAME}/build/temp.*
 
-  for dir in config compiler sysconfigdata lib-dynload/sysconfigdata lib2to3 test; do
-    rm -rf $PKG_INSTALL_PATH_LIB/$dir
+  PKG_INSTALL_PATH_LIB=${INSTALL}/usr/lib/${PKG_PYTHON_VERSION}
+
+  for dir in config compiler sysconfigdata lib-dynload/sysconfigdata test; do
+    rm -rf ${PKG_INSTALL_PATH_LIB}/${dir}
   done
 
-  rm -rf $INSTALL/usr/bin/pyvenv
-  rm -rf $INSTALL/usr/bin/python*-config
-  rm -rf $INSTALL/usr/bin/smtpd.py $INSTALL/usr/bin/smtpd.py.*
+  safe_remove ${INSTALL}/usr/bin/python*-config
 
-  $TOOLCHAIN/bin/python3 -Wi -t -B $TOOLCHAIN/lib/$PKG_PYTHON_VERSION/compileall.py -d ${PKG_INSTALL_PATH_LIB#${INSTALL}} -b -f $PKG_INSTALL_PATH_LIB
-  find $PKG_INSTALL_PATH_LIB -name "*.py" -exec rm -f {} \; &>/dev/null
+  find ${INSTALL} -name '*.o' -delete
+
+  python_compile ${PKG_INSTALL_PATH_LIB}
 
   # strip
-  chmod u+w $INSTALL/usr/lib/libpython*.so.*
-  debug_strip $INSTALL/usr
+  chmod u+w ${INSTALL}/usr/lib/libpython*.so.*
+  debug_strip ${INSTALL}/usr
 }

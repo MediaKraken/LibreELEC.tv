@@ -1,46 +1,33 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 # Copyright (C) 2016-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="libretro-beetle-pcfx"
-PKG_VERSION="4912945"
-PKG_SHA256="9c8daa95c5c9fb5e93649a2d56d969cddeec88feecf06a52734e3f9875f97b52"
-PKG_ARCH="any"
-PKG_LICENSE="GPLv2"
+PKG_VERSION="c1650bad5fbdcc3c3ccd45e29e3983e1ccf16cff"
+PKG_SHA256="479b00626f98bf94b60b1041cbfe622b7eb80af280e642fa73ae1a5dfab018d1"
+PKG_LICENSE="GPL-2.0-or-later"
 PKG_SITE="https://github.com/libretro/beetle-pcfx-libretro"
-PKG_URL="https://github.com/libretro/beetle-pcfx-libretro/archive/$PKG_VERSION.tar.gz"
-PKG_SOURCE_DIR="beetle-pcfx-libretro-$PKG_VERSION*"
-PKG_DEPENDS_TARGET="toolchain kodi-platform"
-PKG_SECTION="emulation"
-PKG_SHORTDESC="Standalone port of Mednafen PCFX to libretro"
-PKG_LONGDESC="Standalone port of Mednafen PCFX to libretro"
+PKG_URL="https://github.com/libretro/beetle-pcfx-libretro/archive/${PKG_VERSION}.tar.gz"
+PKG_DEPENDS_TARGET="toolchain"
+PKG_LONGDESC="libretro implementation of Mednafen PC-FX."
+PKG_TOOLCHAIN="make"
 
-PKG_LIBNAME="mednafen_pcfx_libretro.so"
-PKG_LIBPATH="$PKG_LIBNAME"
-PKG_LIBVAR="BEETLE-PCFX_LIB"
+if [ "${ARCH}" = "x86_64" ]; then
+  PKG_MAKE_OPTS_TARGET="platform=unix"
+else
+  PKG_MAKE_OPTS_TARGET="platform=armv"
+fi
 
-make_target() {
-  case $TARGET_CPU in
-    arm1176jzf-s)
-      make platform=armv6-hardfloat
-      ;;
-    cortex-a7)
-      make platform=armv7-neon-hardfloat
-      ;;
-    cortex-a9|*cortex-a53|cortex-a17)
-      if [ "$TARGET_ARCH" = "aarch64" ]; then
-        make platform=aarch64
-      else
-        make platform=armv7-cortexa9-neon-hardfloat
-      fi
-      ;;
-    x86-64)
-      make
-      ;;
-  esac
+pre_make_target() {
+  MAKEFLAGS+=" GIT_VERSION=\"\\ ${PKG_VERSION:0:7}\""
+  PKG_MAKE_OPTS_TARGET+=" CC=${CC} CXX=${CXX} AR=${AR}"
 }
 
+PKG_LIBNAME="mednafen_pcfx_libretro.so"
+PKG_LIBPATH="${PKG_LIBNAME}"
+PKG_LIBVAR="BEETLE-PCFX_LIB"
+
 makeinstall_target() {
-  mkdir -p $SYSROOT_PREFIX/usr/lib/cmake/$PKG_NAME
-  cp $PKG_LIBPATH $SYSROOT_PREFIX/usr/lib/$PKG_LIBNAME
-  echo "set($PKG_LIBVAR $SYSROOT_PREFIX/usr/lib/$PKG_LIBNAME)" > $SYSROOT_PREFIX/usr/lib/cmake/$PKG_NAME/$PKG_NAME-config.cmake
+  mkdir -p ${SYSROOT_PREFIX}/usr/lib/cmake/${PKG_NAME}
+  cp ${PKG_LIBPATH} ${SYSROOT_PREFIX}/usr/lib/${PKG_LIBNAME}
+  echo "set(${PKG_LIBVAR} ${SYSROOT_PREFIX}/usr/lib/${PKG_LIBNAME})" >${SYSROOT_PREFIX}/usr/lib/cmake/${PKG_NAME}/${PKG_NAME}-config.cmake
 }

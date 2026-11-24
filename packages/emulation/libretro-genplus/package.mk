@@ -1,30 +1,35 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 # Copyright (C) 2016-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="libretro-genplus"
-PKG_VERSION="5ae12e7"
-PKG_SHA256="afdf96e4c33c70cac010edd1e7b5d2d11ae91e4e1e36ea32c3c81ab725e6b1f0"
-PKG_ARCH="any"
-PKG_LICENSE="Modified BSD / LGPLv2.1"
-PKG_SITE="https://github.com/libretro/Genesis-Plus-GX"
-PKG_URL="https://github.com/libretro/Genesis-Plus-GX/archive/$PKG_VERSION.tar.gz"
-PKG_SOURCE_DIR="Genesis-Plus-GX-$PKG_VERSION*"
-PKG_DEPENDS_TARGET="toolchain kodi-platform"
-PKG_SECTION="emulation"
-PKG_SHORTDESC="game.libretro.genplus: Genesis Plus GX for Kodi"
-PKG_LONGDESC="game.libretro.genplus: Genesis Plus GX for Kodi"
-PKG_TOOLCHAIN="manual"
+PKG_VERSION="b9c2316441978d4015ba30e9a95d9b0e6f8ee981"
+PKG_SHA256="3b0bc557a33239fd8c1fad9faf4a509858e3ea6afe7711a35c3c3f4b24425d8e"
+PKG_LICENSE="LicenseRef-Non-commercial"
+PKG_SITE="https://github.com/ekeeke/Genesis-Plus-GX"
+PKG_URL="https://github.com/libretro/Genesis-Plus-GX/archive/${PKG_VERSION}.tar.gz"
+PKG_DEPENDS_TARGET="toolchain"
+PKG_LONGDESC="Genesis Plus GX is an open-source & portable Sega Mega Drive / Genesis emulator, now also emulating SG-1000, Master System, Game Gear and Sega/Mega CD hardware."
+PKG_TOOLCHAIN="make"
 
 PKG_LIBNAME="genesis_plus_gx_libretro.so"
-PKG_LIBPATH="$PKG_LIBNAME"
+PKG_LIBPATH="${PKG_LIBNAME}"
 PKG_LIBVAR="GENPLUS_LIB"
 
-make_target() {
-  make -f Makefile.libretro
+PKG_MAKE_OPTS_TARGET="-f Makefile.libretro"
+
+if [ "${ARCH}" = "aarch64" ]; then
+  PKG_MAKE_OPTS_TARGET+=" NO_OPTIMIZE=1"
+fi
+
+pre_make_target() {
+  MAKEFLAGS+=" GIT_VERSION=\"\\ ${PKG_VERSION:0:7}\""
+  if [ "${ARCH}" = "arm" -o "${ARCH}" = "aarch64" ]; then
+    CFLAGS+=" -DALIGN_LONG"
+  fi
 }
 
 makeinstall_target() {
-  mkdir -p $SYSROOT_PREFIX/usr/lib/cmake/$PKG_NAME
-  cp $PKG_LIBPATH $SYSROOT_PREFIX/usr/lib/$PKG_LIBNAME
-  echo "set($PKG_LIBVAR $SYSROOT_PREFIX/usr/lib/$PKG_LIBNAME)" > $SYSROOT_PREFIX/usr/lib/cmake/$PKG_NAME/$PKG_NAME-config.cmake
+  mkdir -p ${SYSROOT_PREFIX}/usr/lib/cmake/${PKG_NAME}
+  cp ${PKG_LIBPATH} ${SYSROOT_PREFIX}/usr/lib/${PKG_LIBNAME}
+  echo "set(${PKG_LIBVAR} ${SYSROOT_PREFIX}/usr/lib/${PKG_LIBNAME})" >${SYSROOT_PREFIX}/usr/lib/cmake/${PKG_NAME}/${PKG_NAME}-config.cmake
 }

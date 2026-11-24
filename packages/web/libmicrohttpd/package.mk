@@ -1,24 +1,26 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Copyright (C) 2009-2016 Stephan Raue (stephan@openelec.tv)
+# Copyright (C) 2018-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="libmicrohttpd"
-PKG_VERSION="0.9.55"
-PKG_SHA256="0c1cab8dc9f2588bd3076a28f77a7f8de9560cbf2d80e53f9a8696ada80ed0f8"
-PKG_ARCH="any"
-PKG_LICENSE="LGPLv2.1"
-PKG_SITE="http://www.gnu.org/software/libmicrohttpd/"
-PKG_URL="http://ftpmirror.gnu.org/libmicrohttpd/$PKG_NAME-$PKG_VERSION.tar.gz"
-PKG_DEPENDS_TARGET="toolchain"
-PKG_SECTION="web"
-PKG_SHORTDESC="libmicrohttpd: a small webserver C library"
-PKG_LONGDESC="GNU libmicrohttpd is a small C library that is supposed to make it easy to run an HTTP server as part of another application."
+PKG_VERSION="1.0.10"
+PKG_SHA256="04bfe8ef75db7d629a33de767599765cecadc56274a39822d5d081030d577685"
+PKG_LICENSE="LGPL-2.1-or-later"
+PKG_SITE="https://www.gnu.org/software/libmicrohttpd/"
+PKG_URL="https://ftpmirror.gnu.org/libmicrohttpd/${PKG_NAME}-${PKG_VERSION}.tar.gz"
+PKG_DEPENDS_TARGET="toolchain gnutls"
+PKG_LONGDESC="A small C library that is supposed to make it easy to run an HTTP server as part of another application."
 
-PKG_CONFIGURE_OPTS_TARGET="--disable-shared \
-                           --enable-static \
+PKG_CONFIGURE_OPTS_TARGET="--enable-shared \
+                           --disable-static \
+                           --disable-examples \
                            --disable-curl \
-                           --disable-https \
-                           --with-libgcrypt-prefix=$SYSROOT_PREFIX/usr"
+                           --enable-https"
+
+post_configure_target() {
+  libtool_remove_rpath libtool
+}
 
 post_makeinstall_target() {
-  rm -rf $INSTALL/usr/bin
+  rm -rf ${INSTALL}/usr/bin
 }

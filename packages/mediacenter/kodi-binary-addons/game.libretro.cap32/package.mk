@@ -1,15 +1,15 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 # Copyright (C) 2016-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="game.libretro.cap32"
-PKG_VERSION="0f414b3"
-PKG_SHA256="87d9bd58a8afd5544d93adbb6bfac4b903fa2e71b3ee210997ac293f426f9f18"
-PKG_REV="106"
+PKG_VERSION="4.5.4.55-Piers"
+PKG_SHA256="3c23b4aef3ae440288e39e56ad7606d756975611da9b25270683893817d889ca"
+PKG_REV="1"
 PKG_ARCH="any"
-PKG_LICENSE="GPL"
+PKG_LICENSE="GPL-2.0-or-later"
 PKG_SITE="https://github.com/kodi-game/game.libretro.cap32"
-PKG_URL="https://github.com/kodi-game/game.libretro.cap32/archive/$PKG_VERSION.tar.gz"
-PKG_DEPENDS_TARGET="toolchain kodi-platform libretro-cap32"
+PKG_URL="https://github.com/kodi-game/game.libretro.cap32/archive/${PKG_VERSION}.tar.gz"
+PKG_DEPENDS_TARGET="toolchain tinyxml ${MEDIACENTER}:host libretro-cap32"
 PKG_SECTION=""
 PKG_LONGDESC="game.libretro.cap32: cap32 for Kodi"
 

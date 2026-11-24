@@ -1,2 +1,1 @@
-100
-- initial addon
+initial release

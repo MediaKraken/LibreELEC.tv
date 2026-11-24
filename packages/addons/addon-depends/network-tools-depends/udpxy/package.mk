@@ -1,18 +1,24 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 # Copyright (C) 2016-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="udpxy"
-PKG_VERSION="1.0.23-12"
-PKG_SHA256="16bdc8fb22f7659e0427e53567dc3e56900339da261199b3d00104d699f7e94c"
-PKG_ARCH="any"
-PKG_LICENSE="GPLv3"
+PKG_VERSION="31d4bcfabaade59d3efdee015df7979febf76bae"
+PKG_SHA256="75e5548044a40544c050abfad0dedef8748ede1725d8011d6afc811554b80b92"
+PKG_LICENSE="GPL-3.0-or-later"
 PKG_SITE="http://www.udpxy.com"
-PKG_URL="http://www.udpxy.com/download/1_23/${PKG_NAME}.${PKG_VERSION}-prod.tar.gz"
+PKG_URL="https://github.com/pcherenkov/udpxy/archive/${PKG_VERSION}.tar.gz"
 PKG_DEPENDS_TARGET="toolchain"
-PKG_SECTION="tools"
-PKG_SHORTDESC="udpxy is a UDP-to-HTTP multicast traffic relay daemon"
-PKG_LONGDESC="udpxy is a UDP-to-HTTP multicast traffic relay daemon"
+PKG_LONGDESC="A UDP-to-HTTP multicast traffic relay daemon."
+PKG_BUILD_FLAGS="-sysroot"
 
-makeinstall_target() {
-  :
+PKG_MAKEINSTALL_OPTS_TARGET="PREFIX=/usr"
+
+post_unpack() {
+  mv ${PKG_BUILD}/README ${PKG_BUILD}/README-
+  mv ${PKG_BUILD}/chipmunk/* ${PKG_BUILD}
+  rmdir ${PKG_BUILD}/chipmunk
+}
+
+configure_target() {
+  export CFLAGS+=" -Wno-stringop-truncation"
 }

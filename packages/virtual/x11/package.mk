@@ -1,40 +1,39 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Copyright (C) 2009-2016 Stephan Raue (stephan@openelec.tv)
+# Copyright (C) 2016-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="x11"
 PKG_VERSION=""
-PKG_ARCH="any"
-PKG_LICENSE="OSS"
+PKG_LICENSE="GPL-2.0-or-later"
 PKG_SITE="http://www.X.org"
 PKG_URL=""
 PKG_DEPENDS_TARGET="toolchain xorg-server"
 PKG_SECTION="virtual"
-PKG_SHORTDESC="x11: the Windowing system"
 PKG_LONGDESC="X11 is the Windowing system"
 
 # Additional packages we need for using xorg-server:
 # Fonts
-  PKG_DEPENDS_TARGET="$PKG_DEPENDS_TARGET encodings font-xfree86-type1 font-bitstream-type1 font-misc-misc"
+  PKG_DEPENDS_TARGET+=" encodings font-xfree86-type1 font-bitstream-type1 font-misc-misc"
 
 # Server
-  PKG_DEPENDS_TARGET="$PKG_DEPENDS_TARGET xkeyboard-config xkbcomp"
+  PKG_DEPENDS_TARGET+=" xkeyboard-config xkbcomp"
 
 # Tools
-  PKG_DEPENDS_TARGET="$PKG_DEPENDS_TARGET xrandr setxkbmap"
+  PKG_DEPENDS_TARGET+=" xrandr setxkbmap"
 
-if [ -n "$WINDOWMANAGER" -a "$WINDOWMANAGER" != "none" ]; then
-  PKG_DEPENDS_TARGET="$PKG_DEPENDS_TARGET $WINDOWMANAGER"
+if [ -n "${WINDOWMANAGER}" -a "${WINDOWMANAGER}" != "no" ]; then
+  PKG_DEPENDS_TARGET+=" ${WINDOWMANAGER}"
 fi
 
 get_graphicdrivers
 
 # Drivers
-if [ -n "$LIBINPUT" ]; then
-  PKG_DEPENDS_TARGET="$PKG_DEPENDS_TARGET xf86-input-libinput"
+if [ -n "${LIBINPUT}" ]; then
+  PKG_DEPENDS_TARGET+=" xf86-input-libinput"
 else
-  PKG_DEPENDS_TARGET="$PKG_DEPENDS_TARGET xf86-input-evdev xf86-input-synaptics"
+  PKG_DEPENDS_TARGET+=" xf86-input-evdev xf86-input-synaptics"
 fi
 
-for drv in $XORG_DRIVERS; do
-  PKG_DEPENDS_TARGET="$PKG_DEPENDS_TARGET xf86-video-$drv"
+for drv in ${XORG_DRIVERS}; do
+  PKG_DEPENDS_TARGET+=" xf86-video-${drv}"
 done

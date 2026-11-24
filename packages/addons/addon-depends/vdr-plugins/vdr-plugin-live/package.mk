@@ -3,34 +3,31 @@
 # Copyright (C) 2016-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="vdr-plugin-live"
-PKG_VERSION="e582514"
-PKG_SHA256="74deb2ca43ffb5779b3f9ff6f34c8b53898a226fcf92605d7ede0401cb62601c"
-PKG_ARCH="any"
-PKG_LICENSE="GPL"
+PKG_VERSION="3.5.6"
+PKG_SHA256="6281c1f2d62211eedcade399d66582255e24672c06f53af972563f74ef6a41f1"
+PKG_LICENSE="GPL-2.0-or-later"
 PKG_SITE="http://live.vdr-developer.org/en/index.php"
-PKG_URL="https://github.com/vdr-projects/vdr-plugin-live/archive/$PKG_VERSION.tar.gz"
-PKG_SOURCE_DIR="$PKG_NAME-${PKG_VERSION}*"
-PKG_DEPENDS_TARGET="toolchain vdr tntnet pcre:host pcre"
+PKG_URL="https://github.com/MarkusEh/vdr-plugin-live/archive/v${PKG_VERSION}.tar.gz"
+PKG_DEPENDS_TARGET="toolchain vdr tntnet pcre2"
 PKG_NEED_UNPACK="$(get_pkg_directory vdr)"
-PKG_SECTION="multimedia"
-PKG_SHORTDESC="vdr-live: the LIVE Interactive VDR Environment/"
-PKG_LONGDESC="vdr-live allows a comfortable operation of VDR and some of its plugins trough a web interface"
+PKG_LONGDESC="Allows a comfortable operation of VDR and some of its plugins through a web interface."
 PKG_TOOLCHAIN="manual"
-PKG_BUILD_FLAGS="+pic"
+PKG_BUILD_FLAGS="+pic -parallel"
 
 pre_configure_target() {
-  export LDFLAGS="$LDFLAGS -L$SYSROOT_PREFIX/usr/lib/iconv"
+  export LDFLAGS="${LDFLAGS} -L${SYSROOT_PREFIX}/usr/lib/iconv"
 }
 
 make_target() {
   VDR_DIR=$(get_build_dir vdr)
-  export CPLUS_INCLUDE_PATH=$VDR_DIR/include
-  VDR_APIVERSION=`sed -ne '/define APIVERSION/s/^.*"\(.*\)".*$/\1/p' $VDR_DIR/config.h`
+  export CPLUS_INCLUDE_PATH=${VDR_DIR}/include
+  VDR_APIVERSION=$(sed -ne '/define APIVERSION/s/^.*"\(.*\)".*$/\1/p' ${VDR_DIR}/config.h)
   LIB_NAME=lib${PKG_NAME/-plugin/}
 
-  make VDRDIR=$VDR_DIR \
+  make VDRDIR=${VDR_DIR} \
     LIBDIR="." \
-    LOCALEDIR="./locale"
+    LOCALEDIR="./locale" \
+    all install-i18n
 
-  cp --remove-destination $PKG_BUILD/${LIB_NAME}.so $PKG_BUILD/${LIB_NAME}.so.${VDR_APIVERSION}
+  cp --remove-destination ${PKG_BUILD}/${LIB_NAME}.so ${PKG_BUILD}/${LIB_NAME}.so.${VDR_APIVERSION}
 }

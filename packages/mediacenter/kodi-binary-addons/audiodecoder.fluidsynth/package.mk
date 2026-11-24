@@ -1,15 +1,16 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Copyright (C) 2009-2016 Stephan Raue (stephan@openelec.tv)
+# Copyright (C) 2018-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="audiodecoder.fluidsynth"
-PKG_VERSION="24874b8"
-PKG_SHA256="e0a5704dfd02238e90311d1c6584b0bcaebfd0c394ce3d871d394db36d242a81"
-PKG_REV="2"
+PKG_VERSION="20.2.3-Nexus"
+PKG_SHA256="7b7f2c131c5c50be8df72cb3ae0b5bd02f571f9c73e1d008304fc6a9e89c87a3"
+PKG_REV="38"
 PKG_ARCH="any"
-PKG_LICENSE="GPL"
-PKG_SITE="https://github.com/notspiff/audiodecoder.fluidsynth"
-PKG_URL="https://github.com/notspiff/audiodecoder.fluidsynth/archive/$PKG_VERSION.tar.gz"
-PKG_DEPENDS_TARGET="toolchain kodi-platform fluidsynth"
+PKG_LICENSE="GPL-2.0-or-later"
+PKG_SITE="https://github.com/xbmc/audiodecoder.fluidsynth"
+PKG_URL="https://github.com/xbmc/audiodecoder.fluidsynth/archive/${PKG_VERSION}.tar.gz"
+PKG_DEPENDS_TARGET="toolchain tinyxml ${MEDIACENTER}:host fluidsynth"
 PKG_SECTION=""
 PKG_SHORTDESC="audiodecoder.fluidsynth"
 PKG_LONGDESC="audiodecoder.fluidsynth"

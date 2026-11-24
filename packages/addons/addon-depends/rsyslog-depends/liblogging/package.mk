@@ -1,18 +1,17 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 # Copyright (C) 2016-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="liblogging"
-PKG_VERSION="1.0.5"
-PKG_SHA256="310dc1691279b7a669d383581fe4b0babdc7bf75c9b54a24e51e60428624890b"
-PKG_ARCH="any"
-PKG_LICENSE="GPL"
-PKG_SITE="http://www.liblogging.org/"
-PKG_URL="http://download.rsyslog.com/liblogging/$PKG_NAME-$PKG_VERSION.tar.gz"
+PKG_VERSION="1.0.8"
+PKG_SHA256="6449b7bb75dc282ec6bf1b98a753c950746ea5b190ec9aee097881e4dc5c4bf1"
+PKG_LICENSE="BSD-2-Clause"
+PKG_SITE="http://www.liblogging.org"
+PKG_URL="https://download.rsyslog.com/liblogging/${PKG_NAME}-${PKG_VERSION}.tar.gz"
 PKG_DEPENDS_TARGET="toolchain systemd"
-PKG_SHORTDESC="liblogging"
-PKG_LONGDESC="liblogging"
+PKG_LONGDESC="An easy to use and lightweight signal-safe logging library."
 
-PKG_CONFIGURE_OPTS_TARGET="--disable-man-pages \
-                           --enable-static --disable-shared \
+PKG_CONFIGURE_OPTS_TARGET="--enable-static \
+                           --disable-shared \
+                           --disable-man-pages \
                            ac_cv_func_malloc_0_nonnull=yes \
                            ac_cv_func_realloc_0_nonnull=yes"

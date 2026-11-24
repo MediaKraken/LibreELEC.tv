@@ -1,2 +1,1 @@
-100
-- initial release
+initial release

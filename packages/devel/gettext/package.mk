@@ -1,22 +1,23 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Copyright (C) 2009-2016 Stephan Raue (stephan@openelec.tv)
+# Copyright (C) 2018-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="gettext"
-PKG_VERSION="0.19.8.1"
-PKG_SHA256="ff942af0e438ced4a8b0ea4b0b6e0d6d657157c5e2364de57baa279c1c125c43"
-PKG_ARCH="any"
-PKG_LICENSE="GPL"
-PKG_SITE="http://www.gnu.org/s/gettext/"
-PKG_URL="http://ftp.gnu.org/pub/gnu/gettext/$PKG_NAME-$PKG_VERSION.tar.gz"
-PKG_DEPENDS_HOST="ccache:host"
-PKG_SECTION="toolchain/devel"
-PKG_SHORTDESC="gettext: A program internationalization library and tools"
-PKG_LONGDESC="This is the GNU gettext package. It is interesting for authors or maintainers of other packages or programs which they want to see internationalized. As one step the handling of messages in different languages should be implemented. For this task GNU gettext provides the needed tools and library functions."
+PKG_VERSION="1.0"
+PKG_SHA256="71132a3fb71e68245b8f2ac4e9e97137d3e5c02f415636eb508ae607bc01add7"
+PKG_LICENSE="GPL-3.0-or-later AND LGPL-2.1-or-later"
+PKG_SITE="https://www.gnu.org/s/gettext/"
+PKG_URL="https://ftp.gnu.org/pub/gnu/gettext/${PKG_NAME}-${PKG_VERSION}.tar.xz"
+PKG_DEPENDS_HOST="make:host"
+PKG_DEPENDS_TARGET="autotools:host make:host gcc:host libxml2"
+PKG_LONGDESC="A program internationalization library and tools."
+PKG_BUILD_FLAGS="+local-cc"
 
-PKG_CONFIGURE_SCRIPT="gettext-tools/configure"
+PKG_CONFIGURE_OPTS_COMMON="--disable-rpath \
+                           --disable-modula2"
 
-PKG_CONFIGURE_OPTS_HOST="--enable-static --disable-shared \
-                         --disable-rpath \
+PKG_CONFIGURE_OPTS_HOST="${PKG_CONFIGURE_OPTS_COMMON} \
+                         --disable-static --enable-shared \
                          --with-gnu-ld \
                          --disable-java \
                          --disable-curses \
@@ -24,3 +25,14 @@ PKG_CONFIGURE_OPTS_HOST="--enable-static --disable-shared \
                          --disable-native-java \
                          --disable-csharp \
                          --without-emacs"
+
+PKG_CONFIGURE_OPTS_TARGET="${PKG_CONFIGURE_OPTS_COMMON} \
+                           --disable-curses \
+                           --disable-xattr \
+                           --with-libxml2-prefix=${SYSROOT_PREFIX}/usr \
+                           --with-sysroot=yes"
+
+post_configure_target() {
+  libtool_remove_rpath gettext-runtime/libasprintf/libtool
+  libtool_remove_rpath gettext-tools/libtool
+}

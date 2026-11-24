@@ -6,32 +6,24 @@
   # generated code.
     case $TARGET_ARCH in
       x86_64)
-        # (AMD CPUs)    k8 k8-sse3 opteron opteron-sse3 athlon64 athlon64-sse3
-        #               athlon-fx amdfam10 barcelona
-        # (Intel CPUs)  atom core2 nocona
+        # Valid TARGET_CPU values as defined at:
+        # https://gcc.gnu.org/onlinedocs/gcc/x86-Options.html
+        # x86-64       A generic CPU with 64-bit extensions.
         #
+        # x86-64-v2    e.g. AMD CPU - Bulldozer - (bdver1)
+        #                   Intel CPU - Nehalem - (nehalem)
+        #
+        # x86-64-v3    e.g. AMD CPU - Bulldozer GEN4 - (bdver4)
+        #                   Intel CPU - Haswell - (haswell)
         TARGET_CPU="x86-64"
-        TARGET_FEATURES="64bit"
         ;;
     esac
 
   # Bootloader to use (syslinux / u-boot)
     BOOTLOADER="syslinux"
 
-  # u-boot version to use (default)
-    UBOOT_VERSION="default"
-
-  # Configuration for u-boot
-    UBOOT_CONFIG=""
-
-  # Target Configfile for u-boot
-    UBOOT_CONFIGFILE=""
-
   # Kernel target
     KERNEL_TARGET="bzImage"
-
-  # Kernel extra targets to build
-    KERNEL_UBOOT_EXTRA_TARGET=""
 
   # Additional kernel make parameters (for example to specify the u-boot loadaddress)
     KERNEL_MAKE_EXTRACMD=""
@@ -49,36 +41,15 @@
 ################################################################################
 
   # Project CFLAGS
-    PROJECT_CFLAGS="-mmmx -msse -msse2 -mfpmath=sse"
+    PROJECT_CFLAGS=""
 
-  # SquashFS compression method (gzip / lzo / xz)
-    SQUASHFS_COMPRESSION="gzip"
+  # SquashFS compression method (gzip / lzo / xz / zstd)
+    SQUASHFS_COMPRESSION="zstd"
 
 
 ################################################################################
 # setup project defaults
 ################################################################################
-
-  # build and install ALSA Audio support (yes / no)
-    ALSA_SUPPORT="yes"
-
-  # OpenGL(X) implementation to use (no / mesa)
-    OPENGL="mesa"
-
-  # OpenGL-ES implementation to use (no / bcm2835-driver / gpu-viv-bin-mx6q)
-    OPENGLES="no"
-
-  # include uvesafb support (yes / no)
-    UVESAFB_SUPPORT="yes"
-
-  # Displayserver to use (x11 / no)
-    DISPLAYSERVER="x11"
-
-  # KODI Player implementation to use (default / bcm2835-driver / libfslvpuwrap)
-    KODIPLAYER_DRIVER="default"
-
-  # Modules to install in initramfs for early boot
-    INITRAMFS_MODULES=""
 
   # additional Firmware to use (dvb-firmware, misc-firmware, wlan-firmware)
   # Space separated list is supported,
@@ -86,15 +57,18 @@
     FIRMWARE="misc-firmware wlan-firmware dvb-firmware iwlwifi-firmware"
 
   # additional drivers to install:
-  # for a list of additinoal drivers see packages/linux-drivers
+  # for a list of additional drivers see packages/linux-drivers
   # Space separated list is supported,
-  # e.g. ADDITIONAL_DRIVERS="DRIVER1 DRIVER2"
-    ADDITIONAL_DRIVERS="$ADDITIONAL_DRIVERS bcm_sta intel_nuc_led"
+  # e.g. ADDITIONAL_DRIVERS+=" DRIVER1 DRIVER2"
+    ADDITIONAL_DRIVERS+=""
 
-  # build and install driver addons (yes / no)
-    DRIVER_ADDONS_SUPPORT="NO"
+  # additional packages to install:
+    ADDITIONAL_PACKAGES+=" pciutils"
 
-  # driver addons to install:
-  # for a list of additinoal drivers see packages/linux-driver-addons
-  # Space separated list is supported,
-    DRIVER_ADDONS="crazycat digital_devices hauppauge"
+  # Default size of the ova image, in MB, e.g. 4096
+    OVA_SIZE="4096"
+
+  # ensure system size is at least 1 GB
+    if [ ${SYSTEM_SIZE} -lt 1024 ]; then
+      SYSTEM_SIZE=1024
+    fi

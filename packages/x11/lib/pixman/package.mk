@@ -1,44 +1,48 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Copyright (C) 2009-2016 Stephan Raue (stephan@openelec.tv)
+# Copyright (C) 2019-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="pixman"
-PKG_VERSION="0.34.0"
-PKG_SHA256="39ba3438f3d17c464b0cb8be006dacbca0ab5aee97ebde69fec7ecdbf85794a0"
-PKG_ARCH="any"
-PKG_LICENSE="OSS"
-PKG_SITE="http://www.x.org/"
-PKG_URL="http://xorg.freedesktop.org/archive/individual/lib/$PKG_NAME-$PKG_VERSION.tar.bz2"
+PKG_VERSION="0.46.4"
+PKG_SHA256="a098c33924754ad43f981b740f6d576c70f9ed1006e12221b1845431ebce1239"
+PKG_LICENSE="MIT"
+PKG_SITE="https://www.x.org/"
+PKG_URL="https://xorg.freedesktop.org/archive/individual/lib/${PKG_NAME}-${PKG_VERSION}.tar.xz"
+PKG_DEPENDS_HOST="toolchain:host"
 PKG_DEPENDS_TARGET="toolchain util-macros"
-PKG_SECTION="x11/lib"
-PKG_SHORTDESC="pixman: Pixel manipulation library"
-PKG_LONGDESC="Pixman is a generic library for manipulating pixel regions, contains low-level pixel manipulation routines and is used by both xorg and cairo."
+PKG_LONGDESC="Pixman is a generic library for manipulating pixel regions, contains low-level pixel manipulation routines."
 
-if [ "$TARGET_ARCH" = arm ]; then
+if [ "${TARGET_ARCH}" = arm ]; then
   if target_has_feature neon; then
-    PIXMAN_NEON="--enable-arm-neon"
+    PIXMAN_NEON="-Dneon=enabled"
   else
-    PIXMAN_NEON="--disable-arm-neon"
+    PIXMAN_NEON="-Dneon=disabled"
   fi
-  PIXMAN_CONFIG="--disable-mmx --disable-sse2 --disable-vmx --enable-arm-simd $PIXMAN_NEON --disable-arm-iwmmxt"
-elif [ "$TARGET_ARCH" = aarch64 ]; then
-  PIXMAN_CONFIG="--disable-mmx --disable-sse2 --disable-vmx --disable-arm-simd --disable-arm-neon --disable-arm-iwmmxt"
-elif [ "$TARGET_ARCH" = x86_64  ]; then
-  PIXMAN_CONFIG="--enable-mmx --enable-sse2 --disable-ssse3 --disable-vmx --disable-arm-simd --disable-arm-neon"
+  PIXMAN_CONFIG="-Dmmx=disabled -Dsse2=disabled -Dvmx=disabled -Darm-simd=enabled ${PIXMAN_NEON}"
+elif [ "${TARGET_ARCH}" = aarch64 ]; then
+  PIXMAN_CONFIG="-Dmmx=disabled -Dsse2=disabled -Dvmx=disabled -Darm-simd=disabled -Dneon=disabled"
+elif [ "${TARGET_ARCH}" = x86_64  ]; then
+  PIXMAN_CONFIG="-Dmmx=enabled -Dsse2=enabled -Dssse3=disabled -Dvmx=disabled -Darm-simd=disabled -Dneon=disabled"
 fi
 
-PKG_CONFIGURE_OPTS_TARGET="--disable-openmp \
-                           --disable-loongson-mmi \
-                           $PIXMAN_CONFIG \
-                           --disable-mips-dspr2 \
-                           --enable-gcc-inline-asm \
-                           --disable-timers \
-                           --disable-gtk \
-                           --disable-libpng \
-                           --with-gnu-ld"
+PKG_MESON_OPTS_HOST="-Dgtk=disabled \
+                     -Dtests=disabled \
+                     -Ddemos=disabled"
+
+PKG_MESON_OPTS_TARGET="-Dopenmp=disabled \
+                       -Dloongson-mmi=disabled \
+                       ${PIXMAN_CONFIG} \
+                       -Dmips-dspr2=disabled \
+                       -Dgnu-inline-asm=enabled \
+                       -Dtimers=false \
+                       -Dgtk=disabled \
+                       -Dlibpng=disabled \
+                       -Dtests=disabled \
+                       -Ddemos=disabled"
 
 post_makeinstall_target() {
-  cp $SYSROOT_PREFIX/usr/lib/pkgconfig/pixman-1.pc \
-     $SYSROOT_PREFIX/usr/lib/pkgconfig/pixman.pc
-  cp -rf $SYSROOT_PREFIX/usr/include/pixman-1 \
-     $SYSROOT_PREFIX/usr/include/pixman
+  cp ${SYSROOT_PREFIX}/usr/lib/pkgconfig/pixman-1.pc \
+     ${SYSROOT_PREFIX}/usr/lib/pkgconfig/pixman.pc
+  cp -rf ${SYSROOT_PREFIX}/usr/include/pixman-1 \
+     ${SYSROOT_PREFIX}/usr/include/pixman
 }

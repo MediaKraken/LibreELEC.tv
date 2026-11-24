@@ -1,33 +1,41 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 # Copyright (C) 2016-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="x264"
-PKG_VERSION="snapshot-20180627-2245"
-PKG_SHA256="4fa2bcd818fa0ec197c027b3d38ba587ebc4cfb956c2b24deb37e69a46999daf"
-PKG_ARCH="any"
-PKG_LICENSE="GPL"
+PKG_VERSION="0480cb05fa188d37ae87e8f4fd8f1aea3711f7ee"
+PKG_SHA256="f05c59f2e83d494c36307025dca2d3afc6b4d185f3a3453d06cc4fecd7094057"
+PKG_LICENSE="GPL-2.0-or-later"
 PKG_SITE="http://www.videolan.org/developers/x264.html"
-PKG_URL="https://download.videolan.org/x264/snapshots/$PKG_NAME-$PKG_VERSION.tar.bz2"
+PKG_URL="https://code.videolan.org/videolan/x264/-/archive/${PKG_VERSION}/x264-${PKG_VERSION}.tar.bz2"
 PKG_DEPENDS_TARGET="toolchain"
-PKG_SECTION="multimedia"
-PKG_LONGDESC="x264"
+PKG_LONGDESC="x264 codec"
+
+if [ "${TARGET_ARCH}" = "x86_64" ]; then
+  PKG_DEPENDS_TARGET+=" nasm:host"
+fi
 
 pre_configure_target() {
-  cd $PKG_BUILD
-  rm -rf .$TARGET_NAME
+  cd ${PKG_BUILD}
+  rm -rf .${TARGET_NAME}
+
+  if [ "${TARGET_ARCH}" = "x86_64" ]; then
+    export AS="${TOOLCHAIN}/bin/nasm"
+  else
+    export AS="${CC}"
+  fi
 }
 
 configure_target() {
   ./configure \
+    --cross-prefix="${TARGET_PREFIX}" \
+    --extra-cflags="${CFLAGS}" \
+    --extra-ldflags="${LDFLAGS}" \
+    --host="${TARGET_NAME}" \
     --prefix="/usr" \
-    --extra-cflags="$CFLAGS" \
-    --extra-ldflags="$LDFLAGS" \
+    --sysroot="${SYSROOT_PREFIX}" \
     --disable-cli \
-    --enable-static \
-    --enable-strip \
-    --disable-asm \
+    --enable-lto \
     --enable-pic \
-    --host="$TARGET_NAME" \
-    --cross-prefix="$TARGET_PREFIX" \
-    --sysroot="$SYSROOT_PREFIX"
+    --enable-static \
+    --enable-strip
 }

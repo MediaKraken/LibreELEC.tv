@@ -1,47 +1,54 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 # Copyright (C) 2016-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="weston"
-PKG_VERSION="3.0.0"
-PKG_SHA256="cde1d55e8dd70c3cbb3d1ec72f60e60000041579caa1d6a262bd9c35e93723a5"
-PKG_ARCH="any"
-PKG_LICENSE="OSS"
+PKG_VERSION="16.0.2"
+PKG_SHA256="49dd87d18cb229384264d2f69cb5a51f14f61a111e9227bfedb91b3ca8c39643"
+PKG_LICENSE="MIT"
 PKG_SITE="https://wayland.freedesktop.org/"
-PKG_URL="https://wayland.freedesktop.org/releases/${PKG_NAME}-${PKG_VERSION}.tar.xz"
-PKG_DEPENDS_TARGET="toolchain wayland-protocols libdrm libxkbcommon libinput cairo libjpeg-turbo dbus"
-PKG_SECTION="wayland"
-PKG_SHORTDESC="Reference implementation of a Wayland compositor"
+PKG_URL="https://gitlab.freedesktop.org/wayland/weston/-/releases/${PKG_VERSION}/downloads/${PKG_NAME}-${PKG_VERSION}.tar.xz"
+PKG_DEPENDS_TARGET="toolchain cairo dbus libdrm libinput libjpeg-turbo libxcb libxkbcommon pango seatd wayland wayland-protocols"
 PKG_LONGDESC="Reference implementation of a Wayland compositor"
 
-PKG_CONFIGURE_OPTS_TARGET="CFLAGS=-DMESA_EGL_NO_X11_HEADERS \
-                           LIBS=-lturbojpeg \
-                           --with-cairo-glesv2 \
-                           --disable-xwayland \
-                           --disable-x11-compositor \
-                           --disable-xwayland-test \
-                           --disable-libunwind \
-                           --disable-colord \
-                           --disable-ivi-shell \
-                           --disable-fbdev-compositor \
-                           --disable-rdp-compositor \
-                           --disable-screen-sharing \
-                           --disable-vaapi-recorder \
-                           --disable-headless-compositor \
-                           --enable-systemd-login \
-                           --disable-weston-launch \
-                           --disable-fullscreen-shell \
-                           --disable-demo-clients-install \
-                           --enable-systemd-notify"
+PKG_BUILD_FLAGS="-ndebug"
+
+PKG_MESON_OPTS_TARGET="-Dbackend-drm=true \
+                       -Dbackend-headless=false \
+                       -Dbackend-pipewire=false \
+                       -Dbackend-rdp=false \
+                       -Dbackend-vnc=false \
+                       -Dbackend-wayland=false \
+                       -Dbackend-x11=false \
+                       -Dbackend-default=drm \
+                       -Drenderer-gl=true \
+                       -Dxwayland=false \
+                       -Dsystemd=true \
+                       -Dshell-desktop=true \
+                       -Dshell-lua=false \
+                       -Dshell-ivi=false \
+                       -Dshell-kiosk=false \
+                       -Ddesktop-shell-client-default="weston-desktop-shell" \
+                       -Dcolor-management-lcms=false \
+                       -Dimage-jpeg=true \
+                       -Dimage-webp=false \
+                       -Dtools=['terminal']
+                       -Ddemo-clients=false \
+                       -Dsimple-clients=[] \
+                       -Dresize-pool=false \
+                       -Dtest-junit-xml=false \
+                       -Dtest-skip-is-failure=false \
+                       -Drenderer-vulkan=false \
+                       -Ddoc=false"
 
 post_makeinstall_target() {
-  mkdir -p $INSTALL/usr/lib/weston
-    cp $PKG_DIR/scripts/weston-config $INSTALL/usr/lib/weston
+  mkdir -p ${INSTALL}/usr/lib/weston
+    cp ${PKG_DIR}/scripts/weston-config ${INSTALL}/usr/lib/weston
 
-  mkdir -p $INSTALL/usr/share/weston
-    cp $PKG_DIR/config/weston.ini $INSTALL/usr/share/weston
+  mkdir -p ${INSTALL}/usr/share/weston
+    cp ${PKG_DIR}/config/weston.ini ${INSTALL}/usr/share/weston
+    find_file_path "splash/splash-2160.png" && cp ${FOUND_PATH} ${INSTALL}/usr/share/weston/libreelec-wallpaper-2160.png
 
-  rm -r $INSTALL/usr/share/wayland-sessions
-  rm -r $INSTALL/usr/lib/weston-simple-im
+  safe_remove ${INSTALL}/usr/share/wayland-sessions
 }
 
 post_install() {

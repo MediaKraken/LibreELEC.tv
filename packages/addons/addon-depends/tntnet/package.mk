@@ -1,39 +1,34 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Copyright (C) 2009-2016 Stephan Raue (stephan@openelec.tv)
+# Copyright (C) 2017-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="tntnet"
-PKG_VERSION="2.2.1"
-PKG_SHA256="c83170d08ef04c5868051e1c28c74b9562fe71e9e8263828e755ad5bd3547521"
-PKG_ARCH="any"
-PKG_LICENSE="GPL-2"
-PKG_SITE="http://www.tntnet.org/"
-PKG_URL="http://www.tntnet.org/download/${PKG_NAME}-${PKG_VERSION}.tar.gz"
+PKG_VERSION="694079d9bcd3b869e5342c85dacfe72f737a60f8"
+PKG_SHA256="0d6435ae756bbbb89d129f038880be89e8c0349de36b0ce00809554ead86a93a"
+PKG_LICENSE="LGPL-2.1-or-later"
+PKG_SITE="https://github.com/maekitalo/tntnet"
+PKG_URL="${PKG_SITE}/archive/${PKG_VERSION}.tar.gz"
 PKG_DEPENDS_HOST="cxxtools:host zlib:host"
-PKG_DEPENDS_TARGET="toolchain tntnet:host libtool cxxtools"
-PKG_SECTION="python/web"
-PKG_SHORTDESC="tntnet: C++ Dynamite for the Web"
-PKG_LONGDESC="Tntnet is a modular, multithreaded, high performance webapplicationserver for C++"
+PKG_DEPENDS_TARGET="toolchain tntnet:host libtool cxxtools zlib"
+PKG_LONGDESC="A web application server for C++."
+PKG_TOOLCHAIN="autotools"
 
 PKG_CONFIGURE_OPTS_HOST="--disable-unittest \
-                         --with-server=no \
-                         --with-sdk=yes \
-                         --with-demos=no \
-                         --with-epoll=yes \
-                         --with-ssl=no \
-                         --with-stressjob=no"
+                         --disable-server \
+                         --enable-sdk \
+                         --disable-demos"
 
 PKG_CONFIGURE_OPTS_TARGET="--disable-unittest \
-                           --with-sysroot=$SYSROOT_PREFIX \
-                           --with-server=no \
-                           --with-sdk=no \
-                           --with-demos=no \
-                           --with-epoll=yes \
-                           --with-ssl=no \
-                           --with-stressjob=no"
+                           --with-sysroot=${SYSROOT_PREFIX} \
+                           --disable-server \
+                           --disable-sdk \
+                           --disable-demos"
+
+post_configure_target() {
+  libtool_remove_rpath libtool
+}
 
 post_makeinstall_target() {
-  $SED "s:\(['= ]\)/usr:\\1$SYSROOT_PREFIX/usr:g" $SYSROOT_PREFIX/usr/bin/tntnet-config
-
-  rm -rf $INSTALL/usr/bin
-  rm -rf $INSTALL/usr/share
+  rm -rf ${INSTALL}/usr/bin
+  rm -rf ${INSTALL}/usr/share
 }

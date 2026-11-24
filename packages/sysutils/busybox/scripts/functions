@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 # Copyright (C) 2016-present Team LibreELEC (https://libreelec.tv)
 
 # Need a read/write location, as tmp may not always be available
@@ -144,7 +144,7 @@ ProgressTask_Countdown() {
 
   while [ ${countfrom} -gt 0 ]; do
     echo ${countfrom} | awk '{ printf "\b\b%2d", $1 }'
-    sleep 1
+    read -r -s -t1 && break
     countfrom=$((countfrom - 1))
   done
 

@@ -1,26 +1,25 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Copyright (C) 2009-2016 Stephan Raue (stephan@openelec.tv)
+# Copyright (C) 2016-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="cmake"
-PKG_VERSION="3.10.0"
-PKG_SHA256="b3345c17609ea0f039960ef470aa099de9942135990930a57c14575aae884987"
-PKG_ARCH="any"
-PKG_LICENSE="BSD"
-PKG_SITE="http://www.cmake.org/"
-PKG_URL="http://www.cmake.org/files/v${PKG_VERSION%.*}/$PKG_NAME-$PKG_VERSION.tar.gz"
-PKG_DEPENDS_HOST="ccache:host openssl:host"
-PKG_SECTION="toolchain/devel"
-PKG_SHORTDESC="cmake: A cross-platform, open-source make system"
-PKG_LONGDESC="CMake is used to control the software compilation process using simple platform and compiler independent configuration files. CMake generates native makefiles and workspaces that can be used in the compiler environment of your choice. CMake is quite sophisticated: it is possible to support complex environments requiring system configuration, preprocessor generation, code generation, and template instantiation."
+PKG_VERSION="4.4.5"
+PKG_SHA256="a0c54c88abb8078dd8eccadb717fc6bb194bf18e7d44c86309910288886e04e2"
+PKG_LICENSE="BSD-3-Clause"
+PKG_SITE="https://cmake.org/"
+PKG_URL="https://cmake.org/files/v$(get_pkg_version_maj_min)/cmake-${PKG_VERSION}.tar.gz"
+PKG_DEPENDS_HOST="pkg-config:host"
+PKG_LONGDESC="A cross-platform, open-source make system."
 PKG_TOOLCHAIN="configure"
+PKG_BUILD_FLAGS="+local-cc"
 
 configure_host() {
-  ../configure --prefix=$TOOLCHAIN \
+  ../configure --prefix=${TOOLCHAIN} \
                --no-qt-gui --no-system-libs \
                -- \
                -DCMAKE_C_FLAGS="-O2 -Wall -pipe -Wno-format-security" \
                -DCMAKE_CXX_FLAGS="-O2 -Wall -pipe -Wno-format-security" \
-               -DCMAKE_EXE_LINKER_FLAGS="$HOST_LDFLAGS" \
-               -DCMAKE_USE_OPENSSL=ON \
+               -DCMAKE_EXE_LINKER_FLAGS="${HOST_LDFLAGS}" \
+               -DCMAKE_USE_OPENSSL=OFF \
                -DBUILD_CursesDialog=0
 }

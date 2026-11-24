@@ -22,5 +22,5 @@ TimeoutStartSec=0
 Restart=on-abnormal
 
 [Install]
-WantedBy=multi-user.target
+WantedBy=kodi.target
 Alias=docker.service

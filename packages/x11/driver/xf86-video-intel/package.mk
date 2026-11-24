@@ -3,19 +3,15 @@
 # Copyright (C) 2018-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="xf86-video-intel"
-PKG_VERSION="3d39506"
-PKG_SHA256="cfc7287fcb38028a68ffd7677032db0882c02112ad24038ee936de854761e8b3"
+PKG_VERSION="4a64400ec6a7d8c0aba0e6a39b16a5e86d0af843"
+PKG_SHA256="d01b788dd2506432d7b203ef80f0c96f28f129a0ef68a8371fe2e9346fc42d1d"
 PKG_ARCH="x86_64"
-PKG_LICENSE="OSS"
-PKG_SITE="http://intellinuxgraphics.org/"
-PKG_URL="https://cgit.freedesktop.org/xorg/driver/xf86-video-intel/snapshot/$PKG_VERSION.tar.xz"
-PKG_SOURCE_DIR="$PKG_VERSION"
+PKG_LICENSE="MIT"
+PKG_SITE="https://www.x.org/wiki/IntelGraphicsDriver/"
+PKG_URL="https://gitlab.freedesktop.org/xorg/driver/${PKG_NAME}/-/archive/${PKG_VERSION}/${PKG_NAME}-${PKG_VERSION}.tar.bz2"
 PKG_DEPENDS_TARGET="toolchain libXcomposite libXxf86vm libXdamage libdrm util-macros systemd xorg-server"
-PKG_SECTION="x11/driver"
-PKG_SHORTDESC="xf86-video-intel: The Xorg driver for Intel video chips"
-PKG_LONGDESC="The Xorg driver for Intel i810, i815, 830M, 845G, 852GM, 855GM, 865G, 915G, 915GM and 965G video chips."
+PKG_LONGDESC="Open-source Xorg graphics driver for Intel graphics."
 PKG_TOOLCHAIN="autotools"
-# xf86-video-intel is broken enough. dont link with LTO
 
 PKG_CONFIGURE_OPTS_TARGET="--disable-backlight \
                            --disable-backlight-helper \
@@ -36,9 +32,18 @@ PKG_CONFIGURE_OPTS_TARGET="--disable-backlight \
                            --disable-tear-free \
                            --disable-create2 \
                            --disable-async-swap \
-                           --with-default-dri=2 \
-                           --with-xorg-module-dir=$XORG_PATH_MODULES"
+                           --with-xorg-module-dir=${XORG_PATH_MODULES}"
+
+if [ "${VULKAN_SUPPORT}" = "yes" ]; then
+  PKG_CONFIGURE_OPTS_TARGET+=" --with-default-dri=3"
+else
+  PKG_CONFIGURE_OPTS_TARGET+=" --with-default-dri=2"
+fi
+
+post_configure_target() {
+  libtool_remove_rpath libtool
+}
 
 post_makeinstall_target() {
-  rm -rf $INSTALL/usr/share/polkit-1
+  rm -rf ${INSTALL}/usr/share/polkit-1
 }

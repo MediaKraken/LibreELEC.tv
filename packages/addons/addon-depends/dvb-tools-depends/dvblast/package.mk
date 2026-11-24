@@ -3,21 +3,16 @@
 # Copyright (C) 2016-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="dvblast"
-PKG_VERSION="77cfaa8"
-PKG_SHA256="b78eaec73addb328384bf8acb93a1b6a6334f4fa47914f98b91b4cd4fc00b639"
-PKG_ARCH="any"
-PKG_LICENSE="GPL"
+PKG_VERSION="3.5"
+PKG_SHA256="6663cf14766c95e5ecf49105baff6ae9c9a5e28d3934a02a368c6785203f7a1e"
+PKG_LICENSE="GPL-2.0-or-later"
 PKG_SITE="https://www.videolan.org/projects/dvblast.html"
-PKG_URL="http://repo.or.cz/dvblast.git/snapshot/${PKG_VERSION}.tar.gz"
+PKG_URL="https://code.videolan.org/videolan/dvblast/-/archive/${PKG_VERSION}.tar.gz"
 PKG_DEPENDS_TARGET="toolchain bitstream libev"
-PKG_SECTION="tools"
-PKG_SHORTDESC="DVBlast is a simple and powerful MPEG-2/TS demux and streaming application"
 PKG_LONGDESC="DVBlast is a simple and powerful MPEG-2/TS demux and streaming application"
+PKG_BUILD_FLAGS="-sysroot"
 
 pre_configure_target() {
-  export LDFLAGS="$LDFLAGS -lm"
-}
-
-makeinstall_target() {
- :
+  export LDFLAGS="${LDFLAGS} -lm"
+  export PREFIX="/usr"
 }

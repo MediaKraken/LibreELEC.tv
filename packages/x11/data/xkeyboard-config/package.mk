@@ -1,40 +1,28 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Copyright (C) 2009-2016 Stephan Raue (stephan@openelec.tv)
+# Copyright (C) 2019-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="xkeyboard-config"
-PKG_VERSION="2.23.1"
-PKG_SHA256="2a4bbc05fea22151b7a7c8ac2655d549aa9b0486bedc7f5a68c72716343b02f3"
-PKG_ARCH="any"
-PKG_LICENSE="OSS"
-PKG_SITE="http://www.X.org"
-PKG_URL="http://www.x.org/releases/individual/data/$PKG_NAME/$PKG_NAME-$PKG_VERSION.tar.bz2"
-PKG_SECTION="x11/data"
-PKG_SHORTDESC="xkeyboard-config: X keyboard extension data files"
+PKG_VERSION="2.49"
+PKG_SHA256="78daee6a3c4be18b777f2a8d657dcaf7e5d2243e1936ee5a4fd03bacd477cfa4"
+PKG_LICENSE="MIT AND HPND AND HPND-sell-variant"
+PKG_SITE="https://www.X.org"
+PKG_URL="https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config/-/archive/${PKG_NAME}-${PKG_VERSION}/${PKG_NAME}-${PKG_VERSION}.tar.bz2"
+PKG_DEPENDS_TARGET="toolchain util-macros"
 PKG_LONGDESC="X keyboard extension data files."
-PKG_TOOLCHAIN="autotools"
 
-if [ "$DISPLAYSERVER" = "x11" ]; then
-  PKG_DEPENDS_TARGET="toolchain util-macros xkbcomp"
-  DISPLAYSERVER_XKEYBOARD="XKBCOMP=/usr/bin/xkbcomp \
-                           --with-xkb-base=$XORG_PATH_XKB \
-                           --with-xkb-rules-symlink=xorg"
+configure_package() {
+  if [ "${DISPLAYSERVER}" = "x11" ]; then
+    PKG_DEPENDS_TARGET+=" xkbcomp"
+  fi
+}
 
-else
-  PKG_DEPENDS_TARGET="toolchain util-macros"
-  DISPLAYSERVER_XKEYBOARD=""
-fi
+pre_configure_target() {
+  PKG_MESON_OPTS_TARGET="-Dcompat-rules=true"
 
-PKG_CONFIGURE_OPTS_TARGET="--without-xsltproc \
-                           --enable-compat-rules \
-                           --disable-runtime-deps \
-                           --enable-nls \
-                           --disable-rpath \
-                           --with-gnu-ld \
-                           $DISPLAYSERVER_XKEYBOARD"
-
-pre_build_target() {
-# broken autoreconf
-  ( cd $PKG_BUILD
-    intltoolize --force
-  )
+  if [ "${DISPLAYSERVER}" = "x11" ]; then
+    PKG_MESON_OPTS_TARGET+=" -Dxorg-rules-symlinks=true"
+  else
+    PKG_MESON_OPTS_TARGET+=" -Dxorg-rules-symlinks=false"
+  fi
 }

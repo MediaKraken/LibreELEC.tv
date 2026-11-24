@@ -1,34 +1,44 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 # Copyright (C) 2018-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="libretro-uae4arm"
-PKG_VERSION="0e9dd6e"
-PKG_SHA256="ccc989c75c11cbc1be96b917cadc3551b5fb8710f2a203f2ce86c46196229a4a"
-PKG_ARCH="arm"
-PKG_LICENSE="GPL"
-PKG_SITE="https://github.com/libretro/uae4arm-libretro"
-PKG_URL="https://github.com/libretro/uae4arm-libretro/archive/$PKG_VERSION.tar.gz"
-PKG_SOURCE_DIR="uae4arm-libretro-${PKG_VERSION}*"
-PKG_DEPENDS_TARGET="toolchain"
-PKG_SECTION="emulation"
-PKG_LONGDESC="UAE4ARM amiga emulator."
+PKG_VERSION="276979efa4f862d1f84afeff5a2e794de4744024"
+PKG_SHA256="97a793a6624055cb99c83ca0202b0acd9403bab8c9e16f3dff85d0fdccb944ff"
+PKG_ARCH="arm aarch64"
+PKG_LICENSE="GPL-2.0-only"
+PKG_SITE="https://github.com/Chips-fr/uae4arm-rpi"
+PKG_URL="https://github.com/Chips-fr/uae4arm-rpi/archive/${PKG_VERSION}.tar.gz"
+PKG_DEPENDS_TARGET="toolchain flac mpg123 zlib"
+PKG_LONGDESC="Port of uae4arm for libretro (rpi/android)"
+PKG_TOOLCHAIN="make"
 
 PKG_LIBNAME="uae4arm_libretro.so"
-PKG_LIBPATH="$PKG_LIBNAME"
+PKG_LIBPATH="${PKG_LIBNAME}"
 PKG_LIBVAR="UAE4ARM_LIB"
 
+PKG_MAKE_OPTS_TARGET="-f Makefile.libretro"
+
+if [ "${ARCH}" = "aarch64" ]; then
+  PKG_MAKE_OPTS_TARGET+=" platform=unix-aarch64"
+elif target_has_feature neon; then
+  PKG_MAKE_OPTS_TARGET+=" platform=unix-neon"
+else
+  PKG_MAKE_OPTS_TARGET+=" platform=unix"
+fi
+
 pre_configure_target() {
-  if target_has_feature neon; then
-    CFLAGS="$CFLAGS -D__NEON_OPT"
-  fi
+  sed -e "s|LDFLAGS := -lz -lpthread -lFLAC -lmpg123 -ldl|& -L$(get_install_dir mpg123)/usr/lib|" \
+    -i ${PKG_BUILD}/Makefile.libretro
 }
 
-make_target() {
-  make HAVE_NEON=1 USE_PICASSO96=1
+pre_make_target() {
+  MAKEFLAGS+=" GIT_VERSION=${PKG_VERSION:0:7}"
 }
 
 makeinstall_target() {
-  mkdir -p $SYSROOT_PREFIX/usr/lib/cmake/$PKG_NAME
-  cp $PKG_LIBPATH $SYSROOT_PREFIX/usr/lib/$PKG_LIBNAME
-  echo "set($PKG_LIBVAR $SYSROOT_PREFIX/usr/lib/$PKG_LIBNAME)" > $SYSROOT_PREFIX/usr/lib/cmake/$PKG_NAME/$PKG_NAME-config.cmake
+  mkdir -p ${SYSROOT_PREFIX}/usr/lib/cmake/${PKG_NAME}
+  cp ${PKG_LIBPATH} ${SYSROOT_PREFIX}/usr/lib/${PKG_LIBNAME}
+  echo "set(${PKG_LIBVAR} ${SYSROOT_PREFIX}/usr/lib/${PKG_LIBNAME})" >${SYSROOT_PREFIX}/usr/lib/cmake/${PKG_NAME}/${PKG_NAME}-config.cmake
+
+  cp -v capsimg.so ${SYSROOT_PREFIX}/usr/lib/
 }

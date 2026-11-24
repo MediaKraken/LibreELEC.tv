@@ -3,42 +3,30 @@
 # Copyright (C) 2018-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="libbluray"
-PKG_VERSION="1.0.2"
-PKG_SHA256="6d9e7c4e416f664c330d9fa5a05ad79a3fb39b95adfc3fd6910cbed503b7aeff"
-PKG_ARCH="any"
-PKG_LICENSE="LGPL"
+# also bump packages/addons/tools/jre.zulu/package.mk
+PKG_VERSION="1.5.0"
+PKG_SHA256="f676408e91a5d321abf8b8d4dfdae36205c297dab5c54c3ec519639025f474a2"
+PKG_LICENSE="LGPL-2.1-or-later"
 PKG_SITE="https://www.videolan.org/developers/libbluray.html"
-PKG_URL="http://download.videolan.org/pub/videolan/libbluray/$PKG_VERSION/$PKG_NAME-$PKG_VERSION.tar.bz2"
-PKG_DEPENDS_TARGET="toolchain fontconfig freetype libxml2"
-PKG_SECTION="multimedia"
-PKG_SHORTDESC="libbluray: A Blu-Ray Discs playback library"
-PKG_LONGDESC="libbluray is an open-source library designed for Blu-Ray Discs playback for media players, like VLC or MPlayer."
-PKG_TOOLCHAIN="autotools"
+PKG_URL="http://download.videolan.org/pub/videolan/libbluray/${PKG_VERSION}/${PKG_NAME}-${PKG_VERSION}.tar.xz"
+PKG_DEPENDS_TARGET="toolchain fontconfig freetype libxml2 libudfread"
+PKG_LONGDESC="libbluray is an open-source library designed for Blu-Ray Discs playback for media players."
 
-if [ "$BLURAY_AACS_SUPPORT" = "yes" ]; then
-  PKG_DEPENDS_TARGET="$PKG_DEPENDS_TARGET libaacs"
+if [ "${BLURAY_AACS_SUPPORT}" = "yes" ]; then
+  PKG_DEPENDS_TARGET+=" libaacs"
 fi
 
-if [ "$BLURAY_BDPLUS_SUPPORT" = "yes" ]; then
-  PKG_DEPENDS_TARGET="$PKG_DEPENDS_TARGET libbdplus"
+if [ "${BLURAY_BDPLUS_SUPPORT}" = "yes" ]; then
+  PKG_DEPENDS_TARGET+=" libbdplus"
 fi
 
-PKG_CONFIGURE_OPTS_TARGET="--disable-werror \
-                           --disable-extra-warnings \
-                           --disable-optimizations \
-                           --disable-examples \
-                           --disable-bdjava-jar \
-                           --disable-doxygen-doc \
-                           --disable-doxygen-dot \
-                           --disable-doxygen-man \
-                           --disable-doxygen-rtf \
-                           --disable-doxygen-xml \
-                           --disable-doxygen-chm \
-                           --disable-doxygen-chi \
-                           --disable-doxygen-html \
-                           --disable-doxygen-ps \
-                           --disable-doxygen-pdf \
-                           --with-freetype \
-                           --with-fontconfig \
-                           --with-libxml2 \
-                           --with-gnu-ld"
+PKG_MESON_OPTS_TARGET="-Ddefault_library=shared \
+                       -Denable_docs=false \
+                       -Denable_tools=false \
+                       -Denable_devtools=false \
+                       -Denable_examples=false \
+                       -Dbdj_jar=disabled \
+                       -Dembed_udfread=true \
+                       -Dfontconfig=enabled \
+                       -Dfreetype=enabled \
+                       -Dlibxml2=enabled"

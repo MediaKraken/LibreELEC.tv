@@ -1,28 +1,27 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Copyright (C) 2009-2016 Stephan Raue (stephan@openelec.tv)
+# Copyright (C) 2016-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="debug"
 PKG_VERSION=""
-PKG_ARCH="any"
-PKG_LICENSE="GPL"
-PKG_SITE="http://www.openelec.tv"
+PKG_LICENSE="GPL-2.0-or-later"
+PKG_SITE="https://www.libreelec.tv"
 PKG_URL=""
-PKG_DEPENDS_TARGET="toolchain gdb edid-decode memtester"
+PKG_DEPENDS_TARGET="toolchain gdb memtester strace kmsxx"
 PKG_SECTION="virtual"
-PKG_SHORTDESC="debug: Metapackage for installing debugging tools"
 PKG_LONGDESC="debug is a Metapackage for installing debugging tools"
 
 # configure GPU drivers and dependencies:
   get_graphicdrivers
 
-if [ "$VDPAU_SUPPORT" = "yes" -a "$DISPLAYSERVER" = "x11" ]; then
-  PKG_DEPENDS_TARGET="$PKG_DEPENDS_TARGET vdpauinfo"
+if [ "${VAAPI_SUPPORT}" = "yes" ]; then
+  PKG_DEPENDS_TARGET+=" libva-utils"
 fi
 
-if [ "$VAAPI_SUPPORT" = "yes" ]; then
-  PKG_DEPENDS_TARGET="$PKG_DEPENDS_TARGET libva-utils"
+if [ "${VALGRIND_SUPPORT}" = "yes" ]; then
+  PKG_DEPENDS_TARGET+=" valgrind"
 fi
 
-if build_with_debug && [ "$VALGRIND" = "yes" ]; then
-  PKG_DEPENDS_TARGET="$PKG_DEPENDS_TARGET valgrind"
+if [ "${REMOTE_GDB}" = "yes" ]; then
+  PKG_DEPENDS_TARGET+=" gdb:host"
 fi

@@ -1,6 +1,6 @@
 #!/bin/sh
 
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 # Copyright (C) 2018-present Team LibreELEC (https://libreelec.tv)
 
 . /etc/profile
@@ -32,17 +32,36 @@ case "$ss_st" in
     stream="pipe://$file?name=Kodi"
     ;;
   Spotify)
-    stream="spotify:///librespot?name=Spotify"
+    stream="spotify:///librespot?name=Spotify&devicename=$ss_ln"
+    if [ "$ss_lp" != 0 ]; then
+        stream="$stream&params=--zeroconf-port%3D$ss_lp"
+    fi
     ;;
   *)
     stream="airplay:///shairport-sync?name=AirPlay"
     ;;
 esac
 
+if [ "$ss_eh" = "true" ] ; then
+  enable_http=1
+else
+  enable_http=0
+fi
+
+# snapserver is configured entirely via the options below; provide an empty
+# config so it does not warn about the missing default /etc/snapserver.conf
+conf="$ADDON_HOME/snapserver.conf"
+[ -e "$conf" ] || : > "$conf"
+
 HOME="$ADDON_HOME" \
 nice -n "$ss_ni" \
 snapserver \
-  --controlPort  "$ss_cp"  \
-  --port         "$ss_sp"  \
-  --stream       "$stream" \
+  --config               "$conf" \
+  --controlPort          "$ss_cp"  \
+  --port                 "$ss_sp"  \
+  --http.enabled         "$enable_http" \
+  --http.port            "$ss_hp" \
+  --http.bind_to_address "$ss_ha" \
+  --http.doc_root="$ADDON_DIR/snapweb" \
+  --stream.stream        "$stream" \
   > /dev/null

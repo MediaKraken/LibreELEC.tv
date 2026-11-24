@@ -1,15 +1,16 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Copyright (C) 2009-2016 Stephan Raue (stephan@openelec.tv)
+# Copyright (C) 2018-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="audiodecoder.asap"
-PKG_VERSION="c11931d"
-PKG_SHA256="546e75c8a4fd1c0fdf31019a293828d7c5ee80c23eb4ae5744aacca8a9628974"
+PKG_VERSION="22.0.3-Piers"
+PKG_SHA256="91d149d82fc8aac39f9e1ef5176291d617ea08f1c7f733e7ddf4c59a26a32f78"
 PKG_REV="2"
 PKG_ARCH="any"
-PKG_LICENSE="GPL"
-PKG_SITE="https://github.com/notspiff/audiodecoder.asap"
-PKG_URL="https://github.com/notspiff/audiodecoder.asap/archive/$PKG_VERSION.tar.gz"
-PKG_DEPENDS_TARGET="toolchain kodi-platform"
+PKG_LICENSE="GPL-2.0-or-later"
+PKG_SITE="https://github.com/xbmc/audiodecoder.asap"
+PKG_URL="https://github.com/xbmc/audiodecoder.asap/archive/${PKG_VERSION}.tar.gz"
+PKG_DEPENDS_TARGET="toolchain tinyxml ${MEDIACENTER}:host"
 PKG_SECTION=""
 PKG_SHORTDESC="audiodecoder.asap"
 PKG_LONGDESC="audiodecoder.asap"

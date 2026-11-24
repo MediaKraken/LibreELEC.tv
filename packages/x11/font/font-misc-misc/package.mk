@@ -1,16 +1,14 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Copyright (C) 2009-2016 Stephan Raue (stephan@openelec.tv)
+# Copyright (C) 2016-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="font-misc-misc"
-PKG_VERSION="1.1.2"
-PKG_SHA256="b8e77940e4e1769dc47ef1805918d8c9be37c708735832a07204258bacc11794"
-PKG_ARCH="any"
-PKG_LICENSE="OSS"
-PKG_SITE="http://www.X.org"
-PKG_URL="http://xorg.freedesktop.org/archive/individual/font/$PKG_NAME-$PKG_VERSION.tar.bz2"
+PKG_VERSION="1.1.3"
+PKG_SHA256="79abe361f58bb21ade9f565898e486300ce1cc621d5285bec26e14b6a8618fed"
+PKG_LICENSE="MIT"
+PKG_SITE="https://www.X.org"
+PKG_URL="https://xorg.freedesktop.org/archive/individual/font/${PKG_NAME}-${PKG_VERSION}.tar.xz"
 PKG_DEPENDS_TARGET="toolchain util-macros font-util font-cursor-misc"
-PKG_SECTION="x11/font"
-PKG_SHORTDESC="font-misc-misc: A misc. public domain font"
 PKG_LONGDESC="A misc. public domain font."
 
 PKG_CONFIGURE_OPTS_TARGET="--with-fontrootdir=/usr/share/fonts \
@@ -32,14 +30,14 @@ PKG_CONFIGURE_OPTS_TARGET="--with-fontrootdir=/usr/share/fonts \
                            --disable-koi8-r \
                            --disable-jisx0201"
 
-PKG_MAKE_OPTS_TARGET="UTIL_DIR=$SYSROOT_PREFIX/usr/share/fonts/util/"
+PKG_MAKE_OPTS_TARGET="UTIL_DIR=${SYSROOT_PREFIX}/usr/share/fonts/util/"
 
 makeinstall_target() {
-  mkdir -p $INSTALL/usr/share/fonts/misc
-    cp 6x13-ISO8859-1.pcf.gz $INSTALL/usr/share/fonts/misc
+  mkdir -p ${INSTALL}/usr/share/fonts/misc
+    cp 6x13-ISO8859-1.pcf.gz ${INSTALL}/usr/share/fonts/misc
 }
 
 post_install() {
-  mkfontdir $INSTALL/usr/share/fonts/misc
-  mkfontscale $INSTALL/usr/share/fonts/misc
+  mkfontdir ${INSTALL}/usr/share/fonts/misc
+  mkfontscale ${INSTALL}/usr/share/fonts/misc
 }

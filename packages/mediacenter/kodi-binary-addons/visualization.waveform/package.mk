@@ -1,15 +1,16 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Copyright (C) 2009-2016 Stephan Raue (stephan@openelec.tv)
+# Copyright (C) 2018-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="visualization.waveform"
-PKG_VERSION="d34beaa"
-PKG_SHA256="12ecd1dbcea0bba4a424f6c3ef36e150a82fb72664ffdc4aa4af683c1fbf8fe7"
+PKG_VERSION="22.1.1-Piers"
+PKG_SHA256="050a184a37c1cef8f87fcf05d5dd90c6d11f33008164bc5a86e370aac1d866fb"
 PKG_REV="2"
 PKG_ARCH="any"
-PKG_LICENSE="GPL"
-PKG_SITE="http://www.kodi.tv"
-PKG_URL="https://github.com/notspiff/visualization.waveform/archive/$PKG_VERSION.tar.gz"
-PKG_DEPENDS_TARGET="toolchain kodi-platform"
+PKG_LICENSE="GPL-2.0-or-later"
+PKG_SITE="https://github.com/xbmc/visualization.waveform"
+PKG_URL="https://github.com/xbmc/visualization.waveform/archive/${PKG_VERSION}.tar.gz"
+PKG_DEPENDS_TARGET="toolchain tinyxml ${MEDIACENTER}:host glm"
 PKG_SECTION=""
 PKG_SHORTDESC="visualization.waveform"
 PKG_LONGDESC="visualization.waveform"

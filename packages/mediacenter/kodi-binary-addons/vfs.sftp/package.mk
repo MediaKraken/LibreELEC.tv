@@ -1,15 +1,15 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 # Copyright (C) 2018-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="vfs.sftp"
-PKG_VERSION="ac78185"
-PKG_SHA256="ccaacba75785667d594c2fa9b29229a24cffbc3f0400d01bf073e8d59f4096c8"
-PKG_REV="1"
+PKG_VERSION="22.0.6-Piers"
+PKG_SHA256="e0d54427f74874da2352afdea0288864dbaf8dc38ecc5bbc0b1711a129233e0c"
+PKG_REV="2"
 PKG_ARCH="any"
-PKG_LICENSE="GPLv2"
-PKG_SITE="https://kodi.tv"
-PKG_URL="https://github.com/notspiff/vfs.sftp/archive/$PKG_VERSION.tar.gz"
-PKG_DEPENDS_TARGET="toolchain kodi-platform"
+PKG_LICENSE="GPL-2.0-or-later"
+PKG_SITE="https://github.com/xbmc/vfs.sftp"
+PKG_URL="https://github.com/xbmc/vfs.sftp/archive/${PKG_VERSION}.tar.gz"
+PKG_DEPENDS_TARGET="toolchain tinyxml ${MEDIACENTER}:host libssh"
 PKG_SECTION=""
 PKG_SHORTDESC="vfs.sftp"
 PKG_LONGDESC="vfs.sftp"

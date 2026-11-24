@@ -1,37 +1,39 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 # Copyright (C) 2016-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="btrfs-progs"
-PKG_VERSION="4.8.4"
-PKG_SHA256="4741764daa4eee9179ae1d366f25b08e8ec99a2857bab03487e6a991f26a25ff"
-PKG_REV="101"
+PKG_VERSION="7.3"
+PKG_SHA256="509230b18507ea955ec886ab27e74a924e02fcd88a38de82011f50bc7e123768"
+PKG_REV="0"
 PKG_ARCH="any"
-PKG_LICENSE="GPL"
-PKG_SITE="https://btrfs.wiki.kernel.org/index.php/Main_Page"
-PKG_URL="https://github.com/kdave/btrfs-progs/archive/v$PKG_VERSION.tar.gz"
-PKG_DEPENDS_TARGET="toolchain util-linux zlib lzo"
+PKG_LICENSE="GPL-2.0-only"
+PKG_SITE="https://btrfs.readthedocs.io/"
+PKG_URL="https://github.com/kdave/btrfs-progs/archive/v${PKG_VERSION}.tar.gz"
+PKG_DEPENDS_TARGET="toolchain util-linux zlib systemd lzo"
 PKG_SECTION="tools"
-PKG_SHORTDESC="tools for the btrfs filesystem"
-PKG_LONGDESC="tools for the btrfs filesystem"
+PKG_SHORTDESC="Tools for the btrfs filesystem"
+PKG_LONGDESC="Tools for the btrfs filesystem"
 PKG_TOOLCHAIN="configure"
+
+PKG_BUILD_FLAGS="-sysroot"
 
 PKG_IS_ADDON="yes"
 PKG_ADDON_NAME="BTRFS Tools"
+PKG_ADDON_ICON_NAME="TOOLS"
+PKG_ADDON_ICON_SIZE="300"
 PKG_ADDON_TYPE="xbmc.python.script"
 
 PKG_CONFIGURE_OPTS_TARGET="--disable-backtrace \
+                           --disable-convert \
                            --disable-documentation \
-                           --disable-convert"
+                           --disable-python \
+                           --disable-zstd"
 
 pre_configure_target() {
   ./autogen.sh
 }
 
-makeinstall_target() {
-  :
-}
-
 addon() {
-  mkdir -p $ADDON_BUILD/$PKG_ADDON_ID/bin/
-    cp -P $(get_build_dir btrfs-progs)/{btrfs,btrfsck,btrfstune,btrfs-zero-log,fsck.btrfs,mkfs.btrfs} $ADDON_BUILD/$PKG_ADDON_ID/bin
+  mkdir -p ${ADDON_BUILD}/${PKG_ADDON_ID}/bin/
+    cp -P ${PKG_INSTALL}/usr/bin/{btrfs,btrfsck,btrfstune,fsck.btrfs,mkfs.btrfs} ${ADDON_BUILD}/${PKG_ADDON_ID}/bin
 }

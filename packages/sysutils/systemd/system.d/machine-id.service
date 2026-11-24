@@ -1,7 +1,8 @@
 [Unit]
 Description=Setup machine-id
 DefaultDependencies=no
-Before=systemd-journald.service systemd-tmpfiles-setup-dev.service
+Conflicts=shutdown.target
+Before=systemd-journald.service systemd-tmpfiles-setup-dev.service shutdown.target
 
 [Service]
 Type=oneshot

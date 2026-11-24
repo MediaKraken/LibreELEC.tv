@@ -3,14 +3,12 @@
 # Copyright (C) 2016-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="alsa-lib"
-PKG_VERSION="1.1.6"
-PKG_SHA256="5f2cd274b272cae0d0d111e8a9e363f08783329157e8dd68b3de0c096de6d724"
-PKG_ARCH="any"
-PKG_LICENSE="GPL"
-PKG_SITE="http://www.alsa-project.org/"
-PKG_URL="ftp://ftp.alsa-project.org/pub/lib/alsa-lib-$PKG_VERSION.tar.bz2"
+PKG_VERSION="1.2.16.1"
+PKG_SHA256="f740db7f488255944ffd4428416ee3390a96742856916433df468c281436480e"
+PKG_LICENSE="LGPL-2.1-or-later"
+PKG_SITE="https://www.alsa-project.org/"
+PKG_URL="https://www.alsa-project.org/files/pub/lib/alsa-lib-${PKG_VERSION}.tar.bz2"
 PKG_DEPENDS_TARGET="toolchain"
-PKG_SECTION="audio"
 PKG_LONGDESC="ALSA (Advanced Linux Sound Architecture) is the next generation Linux Sound API."
 PKG_TOOLCHAIN="autotools"
 PKG_BUILD_FLAGS="+pic"
@@ -21,8 +19,9 @@ else
   PKG_ALSA_DEBUG=--without-debug
 fi
 
-PKG_CONFIGURE_OPTS_TARGET="$PKG_ALSA_DEBUG \
+PKG_CONFIGURE_OPTS_TARGET="${PKG_ALSA_DEBUG} \
                            --disable-dependency-tracking \
+                           --disable-largefile \
                            --with-plugindir=/usr/lib/alsa \
                            --disable-python"
 
@@ -31,12 +30,8 @@ post_configure_target() {
 }
 
 post_makeinstall_target() {
-  rm -rf $INSTALL/usr/bin
+  rm -rf ${INSTALL}/usr/bin
 
-  mkdir -p $INSTALL/usr/config
-    cp -PR $PKG_DIR/config/modprobe.d $INSTALL/usr/config
-}
-
-post_install() {
-  add_group audio 63
+  mkdir -p ${INSTALL}/usr/config
+    cp -PR ${PKG_DIR}/config/modprobe.d ${INSTALL}/usr/config
 }

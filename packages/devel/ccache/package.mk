@@ -1,40 +1,53 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Copyright (C) 2009-2016 Stephan Raue (stephan@openelec.tv)
+# Copyright (C) 2018-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="ccache"
-PKG_VERSION="3.3.6"
-PKG_SHA256="eac8d2a5055014bebae1434d9b7c66c25d64323800808c27a4534cee167e6bea"
-PKG_ARCH="any"
-PKG_LICENSE="GPL"
-PKG_SITE="https://ccache.samba.org/"
-PKG_URL="https://samba.org/ftp/ccache/$PKG_NAME-$PKG_VERSION.tar.bz2"
-PKG_DEPENDS_HOST="make:host"
-PKG_SECTION="devel"
-PKG_SHORTDESC="ccache: A fast compiler cache"
-PKG_LONGDESC="Ccache is a compiler cache. It speeds up re-compilation of C/C++ code by caching previous compiles and detecting when the same compile is being done again."
+PKG_VERSION="4.14.3"
+PKG_SHA256="e1999132cf7dbce48de7d946b767f3e26ea09adcb5daa4a7103a8fa09ee0637d"
+PKG_LICENSE="GPL-3.0-or-later"
+PKG_SITE="https://ccache.dev/download.html"
+PKG_URL="https://github.com/ccache/ccache/releases/download/v${PKG_VERSION}/${PKG_NAME}-${PKG_VERSION}.tar.xz"
+PKG_DEPENDS_HOST="cmake:host make:host zstd:host libfmt:host xxHash:host"
+PKG_LONGDESC="A compiler cache to speed up re-compilation of C/C++ code by caching."
+# Override toolchain as ninja is not built yet
+PKG_TOOLCHAIN="cmake-make"
+PKG_BUILD_FLAGS="+local-cc"
 
-export CC=$LOCAL_CC
-export CXX=$LOCAL_CXX
+configure_host() {
+  # custom cmake build to override the LOCAL_CC/CXX
+  cp ${CMAKE_CONF} cmake-ccache.conf
 
-PKG_CONFIGURE_OPTS_HOST="--with-bundled-zlib"
+  echo "SET(CMAKE_C_COMPILER   ${CC})"  >>cmake-ccache.conf
+  echo "SET(CMAKE_CXX_COMPILER ${CXX})" >>cmake-ccache.conf
+
+  cmake -DCMAKE_TOOLCHAIN_FILE=cmake-ccache.conf \
+        -DCMAKE_INSTALL_PREFIX=${TOOLCHAIN} \
+        -DENABLE_DOCUMENTATION=OFF \
+        -DREDIS_STORAGE_BACKEND=OFF \
+        -DENABLE_TESTING=OFF \
+        -DDEPS=SYSTEM \
+        ..
+}
 
 post_makeinstall_host() {
-# setup ccache
-  if [ -z "$CCACHE_DISABLE" ]; then
-    $TOOLCHAIN/bin/ccache --max-size=$CCACHE_CACHE_SIZE
+  # setup ccache
+  if [ -z "${CCACHE_DISABLE}" ]; then
+    CCACHE_DIR="${BUILD_CCACHE_DIR}" ${TOOLCHAIN}/bin/ccache --max-size=${CCACHE_CACHE_SIZE}
+    CCACHE_DIR="${BUILD_CCACHE_DIR}" ${TOOLCHAIN}/bin/ccache --set-config compression_level=${CCACHE_COMPRESSLEVEL}
   fi
 
-  cat > $TOOLCHAIN/bin/host-gcc <<EOF
+  cat >${TOOLCHAIN}/bin/host-gcc <<EOF
 #!/bin/sh
-$TOOLCHAIN/bin/ccache $CC "\$@"
+${TOOLCHAIN}/bin/ccache ${LOCAL_CC} "\$@"
 EOF
 
-  chmod +x $TOOLCHAIN/bin/host-gcc
+  chmod +x ${TOOLCHAIN}/bin/host-gcc
 
-  cat > $TOOLCHAIN/bin/host-g++ <<EOF
+  cat >${TOOLCHAIN}/bin/host-g++ <<EOF
 #!/bin/sh
-$TOOLCHAIN/bin/ccache $CXX "\$@"
+${TOOLCHAIN}/bin/ccache ${LOCAL_CXX} "\$@"
 EOF
 
-  chmod +x $TOOLCHAIN/bin/host-g++
+  chmod +x ${TOOLCHAIN}/bin/host-g++
 }

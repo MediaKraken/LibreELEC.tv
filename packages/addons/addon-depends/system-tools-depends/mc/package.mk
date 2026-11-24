@@ -3,22 +3,21 @@
 # Copyright (C) 2016-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="mc"
-PKG_VERSION="4.8.20"
-PKG_SHA256="017ee7f4f8ae420a04f4d6fcebaabe5b494661075c75442c76e9c8b1923d501c"
-PKG_ARCH="any"
-PKG_LICENSE="GPL"
+PKG_VERSION="4.8.33"
+PKG_SHA256="cae149d42f844e5185d8c81d7db3913a8fa214c65f852200a9d896b468af164c"
+PKG_LICENSE="GPL-3.0-or-later"
 PKG_SITE="http://www.midnight-commander.org"
 PKG_URL="http://ftp.midnight-commander.org/mc-${PKG_VERSION}.tar.xz"
-PKG_DEPENDS_TARGET="toolchain gettext:host glib libssh2 libtool:host ncurses pcre"
-PKG_SECTION="tools"
-PKG_LONGDESC="Midnight Commander is a text based filemanager that emulates Norton Commander"
+PKG_DEPENDS_TARGET="toolchain gettext:host glib libssh2 libtool:host ncurses pcre2"
+PKG_LONGDESC="Midnight Commander is a text based filemanager that emulates Norton Commander."
+PKG_BUILD_FLAGS="-sysroot"
 
 PKG_CONFIGURE_OPTS_TARGET=" \
   --datadir=/storage/.kodi/addons/virtual.system-tools/data \
-  --libdir=/storage/.kodi/addons/virtual.system-tools/mclib \
+  --libexecdir=/storage/.kodi/addons/virtual.system-tools/mclib \
   --sysconfdir=/storage/.kodi/addons/virtual.system-tools/etc \
   --with-screen=ncurses \
-  --with-sysroot=$SYSROOT_PREFIX \
+  --with-sysroot=${SYSROOT_PREFIX} \
   --disable-aspell \
   --without-diff-viewer \
   --disable-doxygen-doc \
@@ -34,13 +33,18 @@ PKG_CONFIGURE_OPTS_TARGET=" \
   --enable-vfs-ftp \
   --enable-vfs-sftp \
   --enable-vfs-tar \
+  --with-search-engine=pcre2 \
+  --with-pcre2=${SYSROOT_PREFIX}/usr \
   --without-x"
 
 pre_configure_target() {
-  LDFLAGS="$LDFLAGS -lcrypto -lssl"
+  LDFLAGS+=" -lcrypto -lssl"
 }
 
 post_makeinstall_target() {
-  rm -rf $INSTALL/storage/.kodi/addons/virtual.system-tools/data/locale
-  rm -rf $INSTALL/storage/.kodi/addons/virtual.system-tools/data/mc/help/mc.hlp.*
+  rm -rf ${INSTALL}/storage/.kodi/addons/virtual.system-tools/data/locale
+  rm -rf ${INSTALL}/storage/.kodi/addons/virtual.system-tools/data/mc/help/mc.hlp.*
+  mv ${INSTALL}/usr/bin/mc ${INSTALL}/usr/bin/mc-bin
+  rm -f ${INSTALL}/usr/bin/{mcedit,mcview}
+  cp -p ${PKG_DIR}/wrapper/* ${INSTALL}/usr/bin
 }

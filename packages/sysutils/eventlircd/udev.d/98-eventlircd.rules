@@ -2,7 +2,7 @@
 # An example udev rules file for eventlircd.
 #
 # This rules file does not start eventlircd. Many applications only check for
-# the lircd socket at application lauch. Therefore, it is better to start
+# the lircd socket at application launch. Therefore, it is better to start
 # eventlircd in an init script so that eventlircd creates the lircd socket
 # before any applications that use LIRC launch.
 ################################################################################
@@ -73,6 +73,15 @@ SUBSYSTEMS=="input", ATTRS{name}=="Xiaomi Remote", \
 SUBSYSTEMS=="input", ATTRS{name}=="小米蓝牙遥控器", \
   ENV{eventlircd_enable}="true", \
   ENV{eventlircd_evmap}="xiaomibtremoteAM.evmap"
+  
+ # iMON Ultrabay Front Panel
+SUBSYSTEMS=="input", ATTRS{name}=="iMON Panel, Knob and Mouse(15c2:ffdc)", \
+  ENV{eventlircd_enable}="true", \
+  ENV{eventlircd_evmap}="default.evmap" 
+
+SUBSYSTEMS=="input", ATTRS{name}=="*ruwido Sky Remote Keyboard", \
+  ENV{eventlircd_enable}="true", \
+  ENV{eventlircd_evmap}="skyqremote.evmap"
 
 #-------------------------------------------------------------------------------
 # Ask eventlircd to handle USB HID devices that show up as event devices and are
@@ -133,10 +142,6 @@ ENV{ID_VENDOR_ID}=="05a4", ENV{ID_MODEL_ID}=="9881", \
   ENV{eventlircd_enable}="true", \
   ENV{eventlircd_evmap}="03_$env{ID_VENDOR_ID}_$env{ID_MODEL_ID}.evmap"
 
-# ENV{ID_VENDOR_ID}=="05ac", ENV{ID_MODEL_ID}=="8241", \
-#   ENV{eventlircd_enable}="true", \
-#   ENV{eventlircd_evmap}="03_$env{ID_VENDOR_ID}_$env{ID_MODEL_ID}.evmap"
-
 ENV{ID_VENDOR_ID}=="0709", ENV{ID_MODEL_ID}=="9137", \
   ENV{eventlircd_enable}="true", \
   ENV{eventlircd_evmap}="03_$env{ID_VENDOR_ID}_$env{ID_MODEL_ID}.evmap"
@@ -165,7 +170,6 @@ ENV{ID_VENDOR_ID}=="1d57", ENV{ID_MODEL_ID}=="ac01", \
   ENV{eventlircd_enable}="true", \
   ENV{eventlircd_evmap}="03_$env{ID_VENDOR_ID}_$env{ID_MODEL_ID}.evmap"
 
-#ENV{ID_VENDOR_ID}=="9022", ENV{ID_MODEL_ID}=="d660", \
 ATTRS{idVendor}=="9022", ATTRS{idProduct}=="d660", \
   ENV{eventlircd_enable}="true", \
   ENV{eventlircd_evmap}="tevii_s660.evmap"
@@ -182,14 +186,6 @@ ENV{ID_VENDOR_ID}=="0471", ENV{ID_MODEL_ID}=="20cc", \
   ENV{eventlircd_enable}="true", \
   ENV{eventlircd_evmap}="spinelplus.evmap"
 
-ENV{ID_VENDOR_ID}=="2252", ENV{ID_MODEL_ID}=="1037", \
-ENV{eventlircd_enable}="true", \
-ENV{eventlircd_evmap}="osmc_rf.evmap"
-
-ENV{ID_VENDOR_ID}=="2017", ENV{ID_MODEL_ID}=="1688", \
-ENV{eventlircd_enable}="true", \
-ENV{eventlircd_evmap}="osmc_rf2.evmap"
-
 # Enable wake-on-usb for the USB remotes.
   RUN+="wakeup_enable"
 
@@ -200,28 +196,25 @@ LABEL="end-usb"
 # and are known to be remote controls. For simplicity, the event map file names
 # have the format <BUSTYPE>_<VENDOR>_<PRODUCT>.evmap.
 #-------------------------------------------------------------------------------
-SUBSYSTEMS=="bluetooth", GOTO="begin-bluetooth"
-GOTO="end-bluetooth"
-LABEL="begin-bluetooth"
-
-ATTRS{name}=="Nintendo Wii Remote", \
+SUBSYSTEMS=="input", ATTRS{name}=="Nintendo Wii Remote", \
   ENV{eventlircd_enable}="true", \
   ENV{eventlircd_evmap}="wiimote.evmap"
 
-ATTRS{name}=="BD Remote Control", \
+SUBSYSTEMS=="input", ATTRS{name}=="BD Remote Control", \
   ENV{eventlircd_enable}="true", \
   ENV{eventlircd_evmap}="ps3remote.evmap"
 
 #PS3 BD Remote Version 2 (Bluetooth AND infrared 3 in 1 remote)
-ATTRS{name}=="Sony Computer Entertainment Inc BD Remote Control", \
+SUBSYSTEMS=="input", ATTRS{name}=="Sony Computer Entertainment Inc BD Remote Control", \
   ENV{eventlircd_enable}="true", \
   ENV{eventlircd_evmap}="ps3remote.evmap"
 
 # Amazon Fire TV stick remote
-ATTRS{name}=="Amazon Fire TV Remote", \
+SUBSYSTEMS=="input", ATTRS{name}=="Amazon Fire TV Remote", \
   ENV{eventlircd_enable}="true", \
   ENV{eventlircd_evmap}="aftvsremote.evmap"
 
-LABEL="end-bluetooth"
+# tell libinput to ignore devices handled by eventlircd
+ENV{eventlircd_enable}=="true", ENV{LIBINPUT_IGNORE_DEVICE}="1"
 
 LABEL="end"

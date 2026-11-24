@@ -1,18 +1,16 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 # Copyright (C) 2016-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="fdupes"
-PKG_VERSION="1.6.1"
-PKG_SHA256="9d6b6fdb0b8419815b4df3bdfd0aebc135b8276c90bbbe78ebe6af0b88ba49ea"
-PKG_ARCH="any"
-PKG_LICENSE="GPL"
-PKG_SITE="http://premium.caribe.net/~adrian2/fdupes.html"
-PKG_URL="https://github.com/adrianlopezroche/fdupes/archive/v${PKG_VERSION}.tar.gz"
-PKG_DEPENDS_TARGET="toolchain"
-PKG_SECTION="tools"
-PKG_SHORTDESC="FDUPES is a program for identifying or deleting duplicate files residing within specified directories"
-PKG_LONGDESC="FDUPES is a program for identifying or deleting duplicate files residing within specified directories"
+PKG_VERSION="2.4.0"
+PKG_SHA256="527b27a39d031dcbe1d29a220b3423228c28366c2412887eb72c25473d7b1736"
+PKG_LICENSE="MIT"
+PKG_SITE="https://github.com/adrianlopezroche/fdupes"
+PKG_URL="https://github.com/adrianlopezroche/fdupes/releases/download/v${PKG_VERSION}/fdupes-${PKG_VERSION}.tar.gz"
+PKG_DEPENDS_TARGET="toolchain ncurses sqlite"
+PKG_LONGDESC="A program for identifying or deleting duplicate files residing within specified directories."
+PKG_BUILD_FLAGS="-sysroot -cfg-libs"
 
-makeinstall_target() {
-  : # nop
-}
+PKG_CONFIGURE_OPTS_TARGET="--without-ncurses"
+PKG_MAKE_OPTS_TARGET="PREFIX=/usr"
+PKG_MAKEINSTALL_OPTS_TARGET="${PKG_MAKE_OPTS_TARGET}"

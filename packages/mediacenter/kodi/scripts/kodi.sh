@@ -1,16 +1,8 @@
 #!/bin/sh
-#      Copyright (C) 2008-2013 Team XBMC
-#      http://xbmc.org
-#
-#  This Program is free software; you can redistribute it and/or modify
-#  it under the terms of the GNU General Public License as published by
-#  the Free Software Foundation; either version 2, or (at your option)
-#  any later version.
-#
-#  This Program is distributed in the hope that it will be useful,
-#  but WITHOUT ANY WARRANTY; without even the implied warranty of
-#  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-#  GNU General Public License for more details.
+
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (C) 2008-2013 Team XBMC (https://kodi.tv)
+# Copyright (C) 2016-present Team LibreELEC (https://libreelec.tv)
 
 . /etc/profile
 
@@ -46,7 +38,11 @@ single_stacktrace()
   find "$1" -name 'core.*kodi.bin.*' | while read core; do
     echo "=====>  Core file: "$core"" >> $FILE
     echo "        =========================================" >> $FILE
-    gdb /usr/lib/kodi/kodi.bin --core="$core" --batch -ex "thread apply all bt" 2>/dev/null >> $FILE
+    if [ -f /storage/.config/debug.enhanced ]; then
+      gdb /usr/lib/kodi/kodi.bin --core="$core" --batch -ex "thread apply all bt full" -ex "info registers" -ex "set print asm-demangle on" -ex "disassemble" 2>/dev/null >> $FILE
+    else
+      gdb /usr/lib/kodi/kodi.bin --core="$core" --batch -ex "thread apply all bt" 2>/dev/null >> $FILE
+    fi
     rm -f "$core"
   done
 }
@@ -150,8 +146,8 @@ if [ $(( ($RET >= 131 && $RET <= 136) || $RET == 139 )) = "1" ] ; then
   # Crashed with core dump
   print_crash_report
 
-  # Cleanup. Keep only youngest 10 reports
-  rm -f $(ls -1t $CRASHLOG_DIR/kodi_crashlog_*.log | tail -n +11)
+  # Cleanup. Keep only youngest 10 reports but current in any case
+  rm -f $(ls -1t $CRASHLOG_DIR/kodi_crashlog_*.log | grep -v "$FILE" | tail -n +10)
 
   # Enable safe mode if a crash loop is detected
   detect_crash_loop && activate_safe_mode

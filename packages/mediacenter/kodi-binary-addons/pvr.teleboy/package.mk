@@ -1,15 +1,15 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 # Copyright (C) 2017-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="pvr.teleboy"
-PKG_VERSION="0460536"
-PKG_SHA256="c0e3a3410af7e31124d5c821847864e1cd8674f86fbfad15b95c29fad5724b24"
-PKG_REV="1"
+PKG_VERSION="22.2.2-Piers"
+PKG_SHA256="b4e2472ea985f7583a5aad3718aaf1fb65d409a7ddb238fd85bb3fa396d29179"
+PKG_REV="2"
 PKG_ARCH="any"
-PKG_LICENSE="GPL"
-PKG_SITE="http://www.kodi.tv"
-PKG_URL="https://github.com/rbuehlma/pvr.teleboy/archive/$PKG_VERSION.tar.gz"
-PKG_DEPENDS_TARGET="toolchain kodi-platform"
+PKG_LICENSE="GPL-2.0-or-later"
+PKG_SITE="https://github.com/rbuehlma/pvr.teleboy"
+PKG_URL="https://github.com/rbuehlma/pvr.teleboy/archive/${PKG_VERSION}.tar.gz"
+PKG_DEPENDS_TARGET="toolchain tinyxml ${MEDIACENTER}:host nlohmann-json sqlite"
 PKG_SECTION=""
 PKG_SHORTDESC="pvr.teleboy"
 PKG_LONGDESC="pvr.teleboy"

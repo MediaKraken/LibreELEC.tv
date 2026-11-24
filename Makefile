@@ -1,5 +1,3 @@
-BUILD_DIRS=build.*
-
 all: release
 
 system:
@@ -14,14 +12,11 @@ image:
 noobs:
 	./scripts/image noobs
 
-amlpkg:
-	./scripts/image amlpkg
-
 clean:
-	rm -rf $(BUILD_DIRS)/* $(BUILD_DIRS)/.stamps
+	./scripts/makefile_helper --clean
 
 distclean:
-	rm -rf ./.ccache ./$(BUILD_DIRS)
+	./scripts/makefile_helper --distclean
 
 src-pkg:
-	tar cvjf sources.tar.bz2 sources .stamps
+	tar cvJf sources.tar.xz sources

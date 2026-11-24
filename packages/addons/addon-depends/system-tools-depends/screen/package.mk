@@ -1,33 +1,18 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 # Copyright (C) 2016-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="screen"
-PKG_VERSION="4.6.2"
-PKG_SHA256="1b6922520e6a0ce5e28768d620b0f640a6631397f95ccb043b70b91bb503fa3a"
-PKG_ARCH="any"
-PKG_LICENSE="GPL"
-PKG_SITE="http://www.gnu.org/software/screen/"
-PKG_URL="http://ftpmirror.gnu.org/screen/$PKG_NAME-${PKG_VERSION}.tar.gz"
+PKG_VERSION="5.0.2"
+PKG_SHA256="ca9a2c7e240919bc7ac12124593ae4529bb4eb5f7349d8857829b7e3f0b3b332"
+PKG_LICENSE="GPL-3.0-or-later"
+PKG_SITE="https://www.gnu.org/software/screen/"
+PKG_URL="https://ftpmirror.gnu.org/screen/${PKG_NAME}-${PKG_VERSION}.tar.gz"
 PKG_DEPENDS_TARGET="toolchain ncurses"
-PKG_SECTION="shell/console"
 PKG_LONGDESC="Screen is a window manager that multiplexes a physical terminal between several processes"
+PKG_BUILD_FLAGS="-sysroot -parallel -cfg-libs"
+PKG_TOOLCHAIN="autotools"
 
 PKG_CONFIGURE_OPTS_TARGET="ac_cv_header_utempter_h=no \
-                           --enable-colors256 \
                            --disable-pam \
-                           --disable-use-locale \
                            --disable-telnet \
                            --disable-socket-dir"
-
-pre_configure_target() {
-  CFLAGS="$CFLAGS -DTERMINFO"
-  export LDFLAGS=`echo $LDFLAGS | sed -e "s|-Wl,--as-needed||"`
-
-# screen fails to build in subdirs
-  cd $PKG_BUILD
-    rm -rf .$TARGET_NAME
-}
-
-makeinstall_target() {
-  :
-}

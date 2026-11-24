@@ -1,20 +1,13 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 # Copyright (C) 2017-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="mumudvb"
-PKG_VERSION="a09373d"
-PKG_SHA256="66ef8f11a0e5795cd6408e33581a95de88a76d499e8a0d41f34880295d346efa"
-PKG_ARCH="any"
-PKG_LICENSE="GPL"
+PKG_VERSION="20260716"
+PKG_SHA256="6a43acbbc04a156b71ec4e405642a765ac001e41038a65a4e48d3dde0cb853c5"
+PKG_LICENSE="GPL-2.0-or-later"
 PKG_SITE="http://mumudvb.net/"
-PKG_URL="https://github.com/braice/MuMuDVB/archive/$PKG_VERSION.tar.gz"
-PKG_SOURCE_DIR="MuMuDVB-${PKG_VERSION}*"
-PKG_DEPENDS_TARGET="toolchain libdvbcsa"
-PKG_SECTION="tools"
-PKG_SHORTDESC="MuMuDVB (Multi Multicast DVB) is a program that streams from DVB on a network using multicasting or unicast"
+PKG_URL="https://github.com/braice/MuMuDVB/archive/${PKG_VERSION}.tar.gz"
+PKG_DEPENDS_TARGET="toolchain libdvbcsa gettext"
 PKG_LONGDESC="MuMuDVB (Multi Multicast DVB) is a program that streams from DVB on a network using multicasting or unicast"
 PKG_TOOLCHAIN="autotools"
-
-makeinstall_target() {
-  :
-}
+PKG_BUILD_FLAGS="-sysroot -cfg-libs"

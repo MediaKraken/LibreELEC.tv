@@ -1,31 +1,34 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 # Copyright (C) 2016-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="net-snmp"
-PKG_VERSION="5.7.3"
-PKG_SHA256="12ef89613c7707dc96d13335f153c1921efc9d61d3708ef09f3fc4a7014fb4f0"
-PKG_REV="105"
+PKG_VERSION="5.9.5.2"
+PKG_SHA256="16707719f833184a4b72835dac359ae188123b06b5e42817c00790d7dc1384bf"
+PKG_REV="0"
 PKG_ARCH="any"
-PKG_LICENSE="BSD"
-PKG_SITE="http://www.net-snmp.org"
-PKG_URL="http://sourceforge.net/projects/net-snmp/files/$PKG_NAME/$PKG_VERSION/$PKG_NAME-$PKG_VERSION.tar.gz"
+PKG_LICENSE="MIT-CMU AND BSD-3-Clause"
+PKG_SITE="https://www.net-snmp.org"
+PKG_URL="https://downloads.sourceforge.net/project/net-snmp/net-snmp/${PKG_VERSION}/${PKG_NAME}-${PKG_VERSION}.tar.gz"
 PKG_DEPENDS_TARGET="toolchain libnl openssl"
 PKG_SECTION="service"
 PKG_SHORTDESC="Simple Network Management Protocol utilities."
 PKG_LONGDESC="Simple Network Management Protocol (SNMP) is a widely used protocol for monitoring the health and welfare of network equipment."
 PKG_TOOLCHAIN="autotools"
+PKG_BUILD_FLAGS="-sysroot"
 
 PKG_IS_ADDON="yes"
 PKG_ADDON_NAME="Net-SNMP"
 PKG_ADDON_TYPE="xbmc.service"
 
-PKG_CONFIGURE_OPTS_TARGET="--with-defaults \
+configure_package() {
+  PKG_CONFIGURE_OPTS_TARGET="--with-defaults \
         --disable-applications \
         --disable-manuals \
         --disable-debugging \
         --disable-deprecated \
         --disable-snmptrapd-subagent \
         --disable-scripts \
+        --enable-blumenthal-aes \
         --enable-static=yes \
         --enable-shared=no \
         --with-nl \
@@ -39,17 +42,18 @@ PKG_CONFIGURE_OPTS_TARGET="--with-defaults \
         --sbindir=/storage/.kodi/addons/${PKG_ADDON_ID}/bin \
         --libdir=/storage/.kodi/addons/${PKG_ADDON_ID}/lib \
         --disable-embedded-perl \
-        --with-sysroot=$SYSROOT_PREFIX"
+        --with-sysroot=${SYSROOT_PREFIX}"
+}
 
 make_target() {
   make
 }
 
 makeinstall_target() {
-  make install INSTALL_PREFIX=$PKG_BUILD/.$TARGET_NAME
+  make install INSTALL_PREFIX=${INSTALL}
 }
 
 addon() {
-  mkdir -p $ADDON_BUILD/$PKG_ADDON_ID/lib
-  cp -r $PKG_BUILD/.$TARGET_NAME/storage/.kodi/addons/${PKG_ADDON_ID}/bin $PKG_BUILD/.$TARGET_NAME/storage/.kodi/userdata/addon_data/${PKG_ADDON_ID}/share $ADDON_BUILD/$PKG_ADDON_ID/
+  mkdir -p ${ADDON_BUILD}/${PKG_ADDON_ID}/lib
+  cp -r ${PKG_INSTALL}/storage/.kodi/addons/${PKG_ADDON_ID}/bin ${PKG_INSTALL}/storage/.kodi/userdata/addon_data/${PKG_ADDON_ID}/share ${ADDON_BUILD}/${PKG_ADDON_ID}/
 }

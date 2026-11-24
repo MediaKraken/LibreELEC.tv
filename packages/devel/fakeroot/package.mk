@@ -1,20 +1,14 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Copyright (C) 2009-2016 Stephan Raue (stephan@openelec.tv)
-
-# fakeroot-1.20.2 depends on libcap:host, which depends on attr:host
-# there are reported buildproblems with attr:host, which should be replicated
-# use fakeroot-1.18.4 instead until attr:host builds
+# Copyright (C) 2019-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="fakeroot"
-PKG_VERSION="1.20.2"
-PKG_SHA256="7c0a164d19db3efa9e802e0fc7cdfeff70ec6d26cdbdc4338c9c2823c5ea230c"
-PKG_ARCH="any"
-PKG_LICENSE="GPL3"
-PKG_SITE="http://fakeroot.alioth.debian.org/"
-PKG_URL="http://ftp.debian.org/debian/pool/main/f/fakeroot/${PKG_NAME}_${PKG_VERSION}.orig.tar.bz2"
-PKG_DEPENDS_HOST="ccache:host libcap:host"
-PKG_SECTION="toolchain/devel"
-PKG_SHORTDESC="fakeroot: provides a fake root environment by means of LD_PRELOAD and SYSV IPC (or TCP) trickery."
+PKG_VERSION="2.1.4"
+PKG_SHA256="0822bd5a9f0cf19d2ba0546b88b0432d4d3d9917db62c57b74044ccadba06e49"
+PKG_LICENSE="GPL-3.0-or-later"
+PKG_SITE="https://tracker.debian.org/pkg/fakeroot"
+PKG_URL="http://ftp.debian.org/debian/pool/main/f/fakeroot/${PKG_NAME}_${PKG_VERSION}.orig.tar.xz"
+PKG_DEPENDS_HOST="ccache:host libcap:host libtool:host meson:host ninja:host"
 PKG_LONGDESC="fakeroot provides a fake root environment by means of LD_PRELOAD and SYSV IPC (or TCP) trickery."
 
-PKG_CONFIGURE_OPTS_HOST="--with-gnu-ld"
+PKG_MESON_OPTS_HOST="-Ddocs=false"

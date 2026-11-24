@@ -1,20 +1,18 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (C) 2009-2016 Stephan Raue (stephan@openelec.tv)
 # Copyright (C) 2016-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="configtools"
-PKG_VERSION="706fbe5"
-PKG_SHA256="185511fd06ccbb892e14d6c593f68f0f1fd7c713b21a8d8bd3c7fd949e9c5979"
-PKG_ARCH="any"
-PKG_LICENSE="GPL"
+PKG_VERSION="28ea239c53a2d5d8800c472bc2452eaa16e37af2"
+PKG_SHA256="6e4ebaa2a60114cf8b72d478b30e559f0c8e025d290ae3303773095104bf7bcc"
+PKG_LICENSE="GPL-3.0-or-later"
 PKG_SITE="http://git.savannah.gnu.org/cgit/config.git"
-PKG_URL="http://git.savannah.gnu.org/cgit/config.git/snapshot/$PKG_VERSION.tar.xz"
-PKG_SOURCE_DIR="$PKG_VERSION*"
+PKG_URL="http://git.savannah.gnu.org/cgit/config.git/snapshot/config-${PKG_VERSION}.tar.gz"
 PKG_DEPENDS_HOST=""
-PKG_SHORTDESC="configtools"
 PKG_LONGDESC="configtools"
 PKG_TOOLCHAIN="manual"
 
 makeinstall_host() {
-  mkdir -p $TOOLCHAIN/configtools
-  cp config.* $TOOLCHAIN/configtools
+  mkdir -p ${TOOLCHAIN}/configtools
+  cp config.* ${TOOLCHAIN}/configtools
 }

@@ -1,17 +1,83 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<settings>
-   <category   label="30100" >
-      <setting label="30102" type="labelenum" id="ls_b" lvalues="30103|30104|30105|30106" />
-      <setting label="30107" type="labelenum" id="ls_O" lvalues="30108|30109" />
-      <setting label="30110" type="text"      id="ls_u" />
-      <setting label="30111" type="text"      id="ls_p" option="hidden" visible="!eq(-1,)" />
-      <setting label="30112" type="bool"      id="ls_d" default="true"  enable="false" visible="eq(-1,)|eq(-2,)" />
-      <setting label="30112" type="bool"      id="ls_D" default="false" enable="false" visible="!eq(-2,)+!eq(-3,)" />
-   </category>
-   <category   label="30113" >
-      <setting label="30107" type="labelenum" id="ls_O" lvalues="30108|30109" visible="false" />
-      <setting label="30114" type="action"    action="RunAddon(service.librespot)" enable="eq(-1,0)" />
-      <setting label="30115" type="text"      id="ls_o" default="" enable="eq(-2,0)" />
-      <setting label="30116" type="enum"      id="pcm_3" lvalues="30117|30118|30119" enable="eq(-3,0)" visible="eq(-1,default:CARD=ALSA)|eq(-1,sysdefault:CARD=ALSA)" />
-   </category>
+<?xml version="1.0" ?>
+<settings version="1">
+	<section id="service.librespot">
+		<category id="configuration" label="30100" help="">
+			<group id="1">
+				<setting id="name" type="string" label="30101" help="">
+					<level>0</level>
+					<default>Librespot@{}</default>
+					<control type="edit" format="string">
+						<heading>30101</heading>
+					</control>
+				</setting>
+				<setting id="dnd_kodi" type="boolean" label="30102" help="">
+					<level>0</level>
+					<default>false</default>
+					<control type="toggle"/>
+				</setting>
+				<setting id="backend" type="string" label="30103" help="">
+					<level>0</level>
+					<default/>
+					<constraints>
+						<options>
+							<option>pulseaudio</option>
+							<option>alsa</option>
+						</options>
+						<allowempty>true</allowempty>
+					</constraints>
+					<control type="list" format="string">
+						<heading>30103</heading>
+					</control>
+				</setting>
+				<setting id="player" type="string" label="30104" help="" parent="backend">
+					<level>0</level>
+					<default/>
+					<constraints>
+						<options>
+							<option>default</option>
+							<option>basic</option>
+						</options>
+						<allowempty>true</allowempty>
+					</constraints>
+					<dependencies>
+						<dependency type="visible">
+							<condition operator="is" setting="backend">0</condition>
+						</dependency>
+					</dependencies>
+					<control type="list" format="string">
+						<heading>30104</heading>
+					</control>
+				</setting>
+				<setting id="alsa_device" type="string" label="30105" help="" parent="backend">
+					<level>0</level>
+					<default>hw:2,0</default>
+					<dependencies>
+						<dependency type="visible">
+							<condition operator="is" setting="backend">1</condition>
+						</dependency>
+					</dependencies>
+					<control type="edit" format="string">
+						<heading>30105</heading>
+					</control>
+				</setting>
+				<setting id="zeroconf_fixed" type="boolean" label="30106" help="">
+					<level>0</level>
+					<default>false</default>
+					<control type="toggle"/>
+				</setting>
+				<setting id="zeroconf_port" type="integer" label="30107" help="" parent="zeroconf_fixed">
+					<level>0</level>
+					<default>50252</default>
+					<dependencies>
+						<dependency type="visible">
+							<condition operator="is" setting="zeroconf_fixed">true</condition>
+						</dependency>
+					</dependencies>
+					<control type="edit" format="integer">
+						<heading>30107</heading>
+					</control>
+				</setting>
+			</group>
+		</category>
+	</section>
 </settings>

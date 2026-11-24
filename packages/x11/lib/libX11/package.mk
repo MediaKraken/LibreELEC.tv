@@ -3,15 +3,12 @@
 # Copyright (C) 2018-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="libX11"
-PKG_VERSION="1.6.5"
-PKG_SHA256="4d3890db2ba225ba8c55ca63c6409c1ebb078a2806de59fb16342768ae63435d"
-PKG_ARCH="any"
-PKG_LICENSE="OSS"
-PKG_SITE="http://www.x.org/"
-PKG_URL="http://xorg.freedesktop.org/archive/individual/lib/$PKG_NAME-$PKG_VERSION.tar.bz2"
-PKG_DEPENDS_TARGET="toolchain util-macros xtrans libXau libxcb"
-PKG_SECTION="x11/lib"
-PKG_SHORTDESC="libx11: The X11 library"
+PKG_VERSION="1.8.14"
+PKG_SHA256="bbc78c46217174655c2b32b138ad119f3ac15f50808b4d0b3a2677a4b1afc950"
+PKG_LICENSE="MIT"
+PKG_SITE="https://www.x.org/"
+PKG_URL="https://xorg.freedesktop.org/archive/individual/lib/${PKG_NAME}-${PKG_VERSION}.tar.xz"
+PKG_DEPENDS_TARGET="toolchain util-macros xtrans libXau libxcb xorgproto"
 PKG_LONGDESC="LibX11 is the main X11 library containing all the client-side code to access the X11 windowing system."
 PKG_TOOLCHAIN="autotools"
 
@@ -22,7 +19,7 @@ PKG_CONFIGURE_OPTS_TARGET="--disable-loadable-i18n \
                            --enable-xlocale \
                            --disable-xlocaledir \
                            --enable-xkb \
-                           --with-keysymdefdir=$SYSROOT_PREFIX/usr/include/X11 \
+                           --with-keysymdefdir=${SYSROOT_PREFIX}/usr/include/X11 \
                            --disable-xf86bigfont \
                            --enable-malloc0returnsnull \
                            --disable-specs \

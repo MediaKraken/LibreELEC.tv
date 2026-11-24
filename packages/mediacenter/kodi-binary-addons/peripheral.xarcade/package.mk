@@ -1,15 +1,15 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 # Copyright (C) 2016-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="peripheral.xarcade"
-PKG_VERSION="07be227"
-PKG_SHA256="f0c1159b011e9fb233073bffac0db490049b11ac11138d088f119577d6d6cbbe"
-PKG_REV="102"
+PKG_VERSION="22.0.3-Piers"
+PKG_SHA256="ca391349b0184083ee76918ae37359f2df541597812476c4a18b0c5e0b3d62d1"
+PKG_REV="3"
 PKG_ARCH="any"
-PKG_LICENSE="GPL"
+PKG_LICENSE="GPL-2.0-or-later"
 PKG_SITE="https://github.com/kodi-game/peripheral.xarcade"
-PKG_URL="https://github.com/kodi-game/peripheral.xarcade/archive/$PKG_VERSION.tar.gz"
-PKG_DEPENDS_TARGET="toolchain kodi-platform"
+PKG_URL="https://github.com/kodi-game/peripheral.xarcade/archive/${PKG_VERSION}.tar.gz"
+PKG_DEPENDS_TARGET="toolchain tinyxml ${MEDIACENTER}:host"
 PKG_SECTION=""
 PKG_SHORTDESC="X-Arcade Tankstick support for Kodi"
 PKG_LONGDESC="X-Arcade Tankstick support for Kodi"

@@ -1,28 +1,29 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 # Copyright (C) 2016-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="vim"
-PKG_VERSION="8.0.0684"
-PKG_SHA256="edee3a85471d8e299428971a399cf5fee29febd8eb081f12b241b6ddbf3264f0"
-PKG_ARCH="any"
-PKG_LICENSE="VIM"
+PKG_VERSION="9.2.0"
+PKG_SHA256="9c60fc4488d78bbca9069e74e9cfafd006bdfcece5bb0971eac6268531f1b51f"
+PKG_LICENSE="Vim"
 PKG_SITE="http://www.vim.org/"
-PKG_URL="https://github.com/vim/vim/archive/v$PKG_VERSION.tar.gz"
+PKG_URL="https://github.com/vim/vim/archive/v${PKG_VERSION}.tar.gz"
 PKG_DEPENDS_TARGET="toolchain ncurses"
-PKG_SECTION="tools"
-PKG_SHORTDESC="vim: VI IMproved"
 PKG_LONGDESC="Vim is a highly configurable text editor built to enable efficient text editing."
+PKG_BUILD_FLAGS="-sysroot -cfg-libs"
 
 PKG_CONFIGURE_OPTS_TARGET="vim_cv_getcwd_broken=no \
                            vim_cv_memmove_handles_overlap=yes \
                            vim_cv_stat_ignores_slash=yes \
                            vim_cv_terminfo=yes \
-                           vim_cv_tgent=zero \
+                           vim_cv_tgetent=zero \
                            vim_cv_toupper_broken=no \
                            vim_cv_tty_group=world \
                            vim_cv_tty_mode=0620 \
                            ac_cv_sizeof_int=4 \
                            ac_cv_small_wchar_t=no \
+                           --datarootdir=/storage/.kodi/addons/virtual.system-tools/data \
+                           --disable-canberra \
+                           --disable-nls \
                            --enable-selinux=no \
                            --enable-gui=no \
                            --with-compiledby=LibreELEC \
@@ -30,11 +31,25 @@ PKG_CONFIGURE_OPTS_TARGET="vim_cv_getcwd_broken=no \
                            --with-tlib=ncurses \
                            --without-x"
 
+PKG_MAKEINSTALL_OPTS_TARGET=VIMRTDIR=
+
 pre_configure_target() {
   cd ..
-  rm -rf .$TARGET_NAME
+  rm -rf .${TARGET_NAME}
 }
 
 make_target() {
   :
+}
+
+pre_makeinstall_target() {
+  mkdir -p ${INSTALL}/usr/bin
+}
+
+post_makeinstall_target() {
+  (
+    cd ${INSTALL}/storage/.kodi/addons/virtual.system-tools/data/vim
+    rm -r doc tutor gvimrc_example.vim
+    mv vimrc_example.vim vimrc
+  )
 }

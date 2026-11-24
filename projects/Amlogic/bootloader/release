@@ -1,9 +1,26 @@
-#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (C) 2019-present Team LibreELEC (https://libreelec.tv)
 
-# SPDX-License-Identifier: GPL-2.0-or-later
-# Copyright (C) 2018-present Team LibreELEC (https://libreelec.tv)
+SRCDIR="$BUILD/image/system/usr/share/bootloader"
+DSTDIR="$RELEASE_DIR/3rdparty/bootloader"
 
-. config/options $1
+mkdir -p "$DSTDIR"
+  cp -a "$SRCDIR"/*.scr "$SRCDIR"/*script "$DSTDIR"
 
-mkdir -p $RELEASE_DIR/3rdparty/bootloader
-cp -a $INSTALL/usr/share/bootloader/* $RELEASE_DIR/3rdparty/bootloader
+  if find_file_path "bootloader/${UBOOT_SYSTEM}.ini"; then
+    cp -av "${FOUND_PATH}" "$DSTDIR/boot.ini"
+  fi
+
+mkdir -p "$DSTDIR/amlogic"
+  ln -sf "$DSTDIR/amlogic" "$DSTDIR/dtb"
+  case ${DEVICE:-$PROJECT} in
+    Amlogic)
+      cp -a "$SRCDIR"/*gxbb*.dtb "$DSTDIR/amlogic"
+      cp -a "$SRCDIR"/*gxl*.dtb "$DSTDIR/amlogic"
+      cp -a "$SRCDIR"/*gxm*.dtb "$DSTDIR/amlogic"
+      cp -a "$SRCDIR"/*g12a*.dtb "$DSTDIR/amlogic"
+      cp -a "$SRCDIR"/*g12b*.dtb "$DSTDIR/amlogic"
+      cp -a "$SRCDIR"/*sm1*.dtb "$DSTDIR/amlogic"
+      cp -a "$SRCDIR"/*s4*.dtb "$DSTDIR/amlogic"
+      ;;
+  esac

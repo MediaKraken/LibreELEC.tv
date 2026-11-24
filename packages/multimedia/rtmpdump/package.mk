@@ -1,73 +1,67 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Copyright (C) 2009-2016 Stephan Raue (stephan@openelec.tv)
+# Copyright (C) 2020-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="rtmpdump"
-PKG_VERSION="fa8646d"
-PKG_SHA256="dba4d4d2e1c7de6884b01d98194b83cab6784669089fa3c919152087a3a38fd2"
-PKG_ARCH="any"
-PKG_LICENSE="GPL"
+PKG_VERSION="6f6bb1353fc84f4cc37138baa99f586750028a01" # v2.6
+PKG_SHA256="5d68d69710be21e86e766753d2bd25cb2ad1c853b0bc80ebe6b49a6cc507bfc0"
+PKG_LICENSE="GPL-2.0-or-later AND LGPL-2.1-or-later"
 PKG_SITE="http://rtmpdump.mplayerhq.hu/"
-PKG_URL="http://repo.or.cz/rtmpdump.git/snapshot/$PKG_VERSION.tar.gz"
+PKG_URL="https://github.com/mirror/rtmpdump/archive/${PKG_VERSION}.tar.gz"
 PKG_DEPENDS_TARGET="toolchain zlib openssl"
-PKG_SECTION="multimedia"
-PKG_SHORTDESC="rtmpdump: a toolkit for RTMP streams."
-PKG_LONGDESC="rtmpdump is a toolkit for RTMP streams. All forms of RTMP are supported, including rtmp://, rtmpt://, rtmpe://, rtmpte://, and rtmps://."
-PKG_BUILD_FLAGS="+pic -parallel"
+PKG_LONGDESC="rtmpdump is a toolkit for RTMP streams."
+PKG_BUILD_FLAGS="+pic"
 
 make_target() {
   make prefix=/usr \
        incdir=/usr/include/librtmp \
        libdir=/usr/lib \
        mandir=/usr/share/man \
-       CC="$CC" \
-       LD="$LD" \
-       AR="$AR" \
+       CC="${CC}" \
+       LD="${LD}" \
+       AR="${AR}" \
        SHARED=no \
        CRYPTO="OPENSSL" \
        OPT="" \
-       XCFLAGS="$CFLAGS" \
-       XLDFLAGS="$LDFLAGS" \
+       XCFLAGS="${CFLAGS} -Wno-unused-but-set-variable -Wno-unused-const-variable" \
+       XLDFLAGS="${LDFLAGS}" \
        XLIBS="-lm"
 }
 
 makeinstall_target() {
-  make DESTDIR=$SYSROOT_PREFIX \
+  make DESTDIR=${SYSROOT_PREFIX} \
        prefix=/usr \
        incdir=/usr/include/librtmp \
        libdir=/usr/lib \
        mandir=/usr/share/man \
-       CC="$CC" \
-       LD="$LD" \
-       AR="$AR" \
+       CC="${CC}" \
+       LD="${LD}" \
+       AR="${AR}" \
        SHARED=no \
        CRYPTO="OPENSSL" \
        OPT="" \
-       XCFLAGS="$CFLAGS" \
-       XLDFLAGS="$LDFLAGS" \
+       XCFLAGS="${CFLAGS}" \
+       XLDFLAGS="${LDFLAGS}" \
        XLIBS="-lm" \
        install
 
-  make DESTDIR=$INSTALL \
+  make DESTDIR=${INSTALL} \
        prefix=/usr \
        incdir=/usr/include/librtmp \
        libdir=/usr/lib \
        mandir=/usr/share/man \
-       CC="$CC" \
-       LD="$LD" \
-       AR="$AR" \
+       CC="${CC}" \
+       LD="${LD}" \
+       AR="${AR}" \
        SHARED=no \
        CRYPTO="OPENSSL" \
        OPT="" \
-       XCFLAGS="$CFLAGS" \
-       XLDFLAGS="$LDFLAGS" \
+       XCFLAGS="${CFLAGS}" \
+       XLDFLAGS="${LDFLAGS}" \
        XLIBS="-lm" \
        install
 }
 
 post_makeinstall_target() {
-  rm -rf $INSTALL/usr/sbin
-
-#  # to be removed: hack for "compatibility"
-#  mkdir -p $INSTALL/usr/lib
-#    ln -sf librtmp.so.1 $INSTALL/usr/lib/librtmp.so.0
+  rm -rf ${INSTALL}/usr/sbin
 }

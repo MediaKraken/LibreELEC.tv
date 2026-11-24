@@ -1,19 +1,19 @@
-# LTO (Link Time Optimization) support
-  LTO_SUPPORT="yes"
+### DISTRO INFORMATION ###
 
-# GOLD (Google Linker) support
-  GOLD_SUPPORT="yes"
-
-# HARDENING (security relevant linker and compiler flags) support
-  HARDENING_SUPPORT="no"
-
-# Name of the Distro to build (full name, without special characters)
+# Distro name (full name, without special characters)
   DISTRONAME="LibreELEC"
 
-# short project description
+# Short distro description
   DESCRIPTION="LibreELEC is a fast and user-friendly Kodi Entertainment Center distribution."
 
-# Welcome Message for e.g. SSH Server (up to 5 Lines)
+# Distribution Source location
+  DISTRO_MIRROR="https://sources.libreelec.tv/mirror"
+  DISTRO_SRC="https://sources.libreelec.tv/$DISTRO_VERSION"
+
+# Distribution Home URL
+  DISTRO_HOME_URL="https://libreelec.tv"
+
+# Welcome Message for SSH Server (up to 5 Lines)
   GREETING0="##############################################"
   GREETING1="#                 LibreELEC                  #"
   GREETING2="#            https://libreelec.tv            #"
@@ -23,9 +23,83 @@
 # Root password to integrate in the target system
   ROOT_PASSWORD="libreelec"
 
+# Partition labels for USB/SD installation media
+  DISTRO_BOOTLABEL="LIBREELEC"
+  DISTRO_DISKLABEL="STORAGE"
+
+# VFD panel boot message (use UPPERCASE and padding)
+  VFD_MESSAGE="    LIBREELEC"
+
+### BUILDSYSTEM SETTINGS ####
+
+# LTO (Link Time Optimization) support
+  LTO_SUPPORT="yes"
+
+# GOLD (Google Linker) support
+  GOLD_SUPPORT="yes"
+
+# MOLD (Modern Linker) support
+  MOLD_SUPPORT="no"
+
+# default linker (bfd / gold / mold)
+  DEFAULT_LINKER="gold"
+
+# HARDENING (security relevant linker and compiler flags) support
+  HARDENING_SUPPORT="no"
+
+# Default supported get handlers (archive, git, file etc.)
+  GET_HANDLER_SUPPORT="archive"
+
+# use local ccache on build host, if available, for early package
+# builds before ccache has been built
+  LOCAL_CCACHE_SUPPORT="yes"
+
+### OS CONFIGURATION ###
+
 # Install glibc locales to the build (yes / no)
   GLIBC_LOCALES="yes"
 
+# Install arm-mem package on ARM32 (yes / no)
+  if [ "${TARGET_ARCH}" = "arm" ]; then
+    ARM_MEM_SUPPORT="yes"
+  else
+    ARM_MEM_SUPPORT="no"
+  fi
+
+# additional drivers to install:
+# for a list of additional drivers see packages/linux-drivers
+# Space separated list is supported,
+# e.g. ADDITIONAL_DRIVERS="DRIVER1 DRIVER2"
+  ADDITIONAL_DRIVERS=""
+
+# Default size of system partition, in MB, eg. 512
+  SYSTEM_SIZE=512
+
+# Default system partition offset, in sectors, eg. 2048
+  SYSTEM_PART_START=8192
+
+# Size of storage partition, in MB. Must be >=32
+  STORAGE_SIZE=32
+
+# build with swap support (yes / no)
+  SWAP_SUPPORT="yes"
+
+# swap support enabled per default (yes / no)
+  SWAP_ENABLED_DEFAULT="no"
+
+# swapfile size if SWAP_SUPPORT=yes in MB
+  SWAPFILESIZE="128"
+
+# debug tty path
+  DEBUG_TTY="/dev/tty3"
+
+# local console login prompt (yes / no)
+  LOCAL_LOGIN="no"
+
+# Enable SSH on boot (yes / no)
+  SSH_ENABLED_DEFAULT="no"
+
+### KODI SETTINGS ###
 # Mediacenter to use (kodi / no)
   MEDIACENTER="kodi"
 
@@ -43,7 +117,10 @@
 # build and install PulseAudio support (yes / no)
   PULSEAUDIO_SUPPORT="yes"
 
-# build and install espeak support (yes / no)
+# build and install pipewire support (yes / no)
+  PIPEWIRE_SUPPORT="no"
+
+# build and install eSpeak-NG support (yes / no)
   ESPEAK_SUPPORT="yes"
 
 # build and install with BluRay support (yes / no)
@@ -61,12 +138,6 @@
 # (DVD decryption support in KODI) (yes / no)
   KODI_DVDCSS_SUPPORT="yes"
 
-# additional drivers to install:
-# for a list of additional drivers see packages/linux-drivers
-# Space separated list is supported,
-# e.g. ADDITIONAL_DRIVERS="DRIVER1 DRIVER2"
-  ADDITIONAL_DRIVERS="RTL8192CU RTL8192DU RTL8192EU RTL8188EU RTL8812AU"
-
 # build and install bluetooth support (yes / no)
   BLUETOOTH_SUPPORT="yes"
 
@@ -79,13 +150,10 @@
 # build with UPnP support (yes / no)
   KODI_UPNP_SUPPORT="yes"
 
-# build with MySQL support (mysql / mariadb / none)
+# build with MySQL support (mariadb / none)
   KODI_MYSQL_SUPPORT="mariadb"
 
-# build xbmc with sshlib support (yes / no)
-  KODI_SSHLIB_SUPPORT="yes"
-
-# build xbmc with optical drive support (yes / no)
+# build Kodi with optical drive support (yes / no)
   KODI_OPTICAL_SUPPORT="yes"
 
 # build with AirPlay support (stream videos from iDevices to KODI) (yes / no)
@@ -99,6 +167,41 @@
 
 # build with Samba Client support (mounting SAMBA shares with KODI) (yes / no)
   KODI_SAMBA_SUPPORT="yes"
+
+# build kodi with alsa support (yes/no)
+  KODI_ALSA_SUPPORT="yes"
+
+# build kodi with pulseaudio support (yes/no)
+  KODI_PULSEAUDIO_SUPPORT="yes"
+
+# build kodi with pipewire support (yes/no)
+  KODI_PIPEWIRE_SUPPORT="no"
+
+### KODI ADDONS ###
+
+# Addon Server Url
+  ADDON_SERVER_URL="https://addons.libreelec.tv"
+
+# set the default addon project
+  ADDON_PROJECT="${DEVICE:-$PROJECT}"
+
+# Settings package name - blank if not required
+  DISTRO_PKG_SETTINGS="LibreELEC-settings"
+  DISTRO_PKG_SETTINGS_ID="service.libreelec.settings"
+
+
+### ADDITIONAL PROGRAMS / FUNCTIONS ###
+
+# Testpackages for development (yes / no)
+  TESTING="no"
+
+# Configure debug groups (space delimited key=value pairs, with each value comma-delimited) and default group when DEBUG=yes
+# Use ! or - prefix to prevent a dependent package from being built with debug. Add + suffix to build dependenencies with debug.
+  DEBUG_GROUPS="kodi+=kodi+,!mesa"
+  DEBUG_GROUP_YES="kodi+"
+
+# build and install valgrind (yes / no)
+  VALGRIND_SUPPORT="${VALGRIND_SUPPORT:-no}"
 
 # build with NFS support (mounting nfs shares via the OS) (yes / no)
   NFS_SUPPORT="yes"
@@ -115,33 +218,32 @@
 # build and install OpenVPN support (yes / no)
   OPENVPN_SUPPORT="yes"
 
+# build and install WireGuard support (yes / no)
+  WIREGUARD_SUPPORT="yes"
+
 # build and install diskmounter support (udevil)
 # this service provide auto mounting support for external drives in the
 # mediacenter also automount internally drives at boottime via udev (yes / no)
   UDEVIL="yes"
 
-# build and install exFAT fuse support (yes / no)
-  EXFAT="yes"
+# Support for partitioning and formatting disks in initramfs (yes / no)
+# This adds support for parted and mkfs.ext3/4 to initramfs for OEM usage
+  INITRAMFS_PARTED_SUPPORT="no"
 
-# build and install NTFS-3G fuse support (yes / no)
-  NTFS3G="yes"
+# build and install nano text editor (yes / no)
+  NANO_EDITOR="yes"
 
-# build and install hfs filesystem utilities (yes / no)
-  HFSTOOLS="yes"
+# cron support (yes / no)
+  CRON_SUPPORT="yes"
 
-# Windowmanager to use (fluxbox / none)
-  WINDOWMANAGER="fluxbox"
-
-# Xorg Graphic drivers to use (all / i915,i965,r200,r300,r600,nvidia)
-# Space separated list is supported,
-# e.g. GRAPHIC_DRIVERS="i915 i965 r300 r600 radeonsi nvidia"
-  GRAPHIC_DRIVERS="r300 r600 radeonsi i915 i965 nvidia nvidia-legacy vmware virtio"
+# build with installer (yes / no)
+  INSTALLER_SUPPORT="yes"
 
 # build and install remote support (yes / no)
   REMOTE_SUPPORT="yes"
 
-# build and install ATV IR remote support (yes / no)
-  ATVCLIENT_SUPPORT="yes"
+# IR remote keymaps supported in default config
+  IR_REMOTE_KEYMAPS="rc6_mce xbox_360 xbox_one"
 
 # build and install Joystick support (yes / no)
   JOYSTICK_SUPPORT="yes"
@@ -152,69 +254,36 @@
 # build and install CEC framework support (yes / no)
   CEC_FRAMEWORK_SUPPORT="no"
 
-# build and install iSCSI support - iscsistart (yes / no)
-  ISCSI_SUPPORT="yes"
+# OEM packages for OEM's (yes / no)
+  OEM_SUPPORT="no"
 
-# Support for partitioning and formating disks in initramfs (yes / no)
-# This adds support for parted and mkfs.ext3/4 to initramfs for OEM usage
-  INITRAMFS_PARTED_SUPPORT="no"
-
-# build with swap support (yes / no)
-  SWAP_SUPPORT="yes"
-
-# swap support enabled per default (yes / no)
-  SWAP_ENABLED_DEFAULT="no"
-
-# swapfile size if SWAP_SUPPORT=yes in MB
-  SWAPFILESIZE="128"
+# build and install ALSA Audio support (yes / no)
+  ALSA_SUPPORT="yes"
 
 # additional packages to install:
 # Space separated list is supported,
 # e.g. ADDITIONAL_PACKAGES="PACKAGE1 PACKAGE2"
   ADDITIONAL_PACKAGES=""
 
-# build with installer (yes / no)
-  INSTALLER_SUPPORT="yes"
+# build and install driver addons (yes / no)
+  DRIVER_ADDONS_SUPPORT="no"
 
-# Testpackages for development (yes / no)
-  TESTING="no"
+# driver addons to install:
+# for a list of additional drivers see packages/linux-driver-addons
+# Space separated list is supported,
+  DRIVER_ADDONS="crazycat digital_devices dvb-latest"
 
-# OEM packages for OEM's (yes / no)
-  OEM_SUPPORT="no"
+# should reusable host tools be built:
+# Space separated list is supported,
+# list of options are:
+#   - all (for all host tools to be built)
+#   - mesa:host
+#   - cargo:host (with rust:host)
+#   - save-local (saves a copy in sources/<package>-reusable
+  BUILD_REUSABLE=""
 
-# build and install nano text editor (yes / no)
-  NANO_EDITOR="yes"
-
-# cron support (yes / no)
-  CRON_SUPPORT="yes"
-
-# Distribution Specific source location
-  DISTRO_MIRROR="http://sources.libreelec.tv/mirror"
-  DISTRO_SRC="http://sources.libreelec.tv/$LIBREELEC_VERSION"
-
-# Addon Server Url
-  ADDON_SERVER_URL="http://addons.libreelec.tv"
-
-# set the addon dirs
-  ADDON_PATH="$ADDON_VERSION/${DEVICE:-$PROJECT}/$TARGET_ARCH"
-  ADDON_URL="$ADDON_SERVER_URL/$ADDON_PATH"
-
-# Default size of system partition, in MB, eg. 512
-  SYSTEM_SIZE=512
-# Default system partition offset, in sectors, eg. 2048
-  SYSTEM_PART_START=8192
-
-# Configure debug groups (space delimited key=value pairs, with each value comma-delimited) and default group when DEBUG=yes
-# Use ! or - prefix to prevent a dependent package from being built with debug. Add + suffix to build dependenencies with debug.
-  DEBUG_GROUPS="kodi+=kodi+,kodi-platform+,p8-platform+,!mesa"
-  DEBUG_GROUP_YES="kodi+"
-
-# Default supported get handlers (archive, git, file etc.)
-  GET_HANDLER_SUPPORT="archive"
-
-# Partition labels for USB/SD installation media
-  DISTRO_BOOTLABEL="LIBREELEC"
-  DISTRO_DISKLABEL="STORAGE"
-
-# Settings package name - blank if not required
-  DISTRO_PKG_SETTINGS="LibreELEC-settings"
+# should reusable host tools be used:
+#   - yes (always, fail when not available)
+#   - preferred (when available, else build them)
+#   - no (always build them)
+  USE_REUSABLE="no"

@@ -1,16 +1,16 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
-# Copyright (C) 2016-present Team LibreELEC (https://libreelec.tv)
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (C) 2026-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="game.libretro.dolphin"
-PKG_VERSION="f73b307"
-PKG_SHA256="039cfecbfe67c24e87708008f811538b7d4502aa2171379570ee2632a33effe6"
-PKG_REV="105"
-# no openGL suport in retroplayer yet
-PKG_ARCH="none"
-PKG_LICENSE="GPL"
+PKG_VERSION="2609.0.0.41-Piers"
+PKG_SHA256="15fede5861a0279a8a7c3955de2570fd70a78e04d79623f9e1168b3586d736d5"
+PKG_REV="1"
+PKG_ARCH="x86_64"
+PKG_LICENSE="GPL-2.0-or-later"
 PKG_SITE="https://github.com/kodi-game/game.libretro.dolphin"
-PKG_URL="https://github.com/kodi-game/game.libretro.dolphin/archive/$PKG_VERSION.tar.gz"
-PKG_DEPENDS_TARGET="toolchain kodi-platform libretro-dolphin"
+PKG_URL="https://github.com/kodi-game/game.libretro.dolphin/archive/${PKG_VERSION}.tar.gz"
+PKG_DEPENDS_TARGET="toolchain tinyxml ${MEDIACENTER}:host libretro-dolphin"
+PKG_DEPENDS_UNPACK="libretro-dolphin"
 PKG_SECTION=""
 PKG_LONGDESC="game.libretro.dolphin: Dolphin for Kodi"
 
