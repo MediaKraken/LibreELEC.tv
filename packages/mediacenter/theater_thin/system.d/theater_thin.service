@@ -1,0 +1,15 @@
+[Unit]
+Description=Theater Thin Media Center
+After=network-online.target graphical.target xorg.service
+Requires=graphical.target
+Wants=network-online.target
+
+[Service]
+Environment=THEATER_THIN_MEDIA_ROOT=/storage/media
+ExecStart=/usr/bin/theater_thin
+Restart=always
+RestartSec=2
+StartLimitInterval=0
+
+[Install]
+WantedBy=theater_thin.target

@@ -41,3 +41,9 @@
   # serial console
     EXTRA_CMDLINE="console=ttyAMA10,115200 console=tty0"
 
+  # Mediacenter to use (kodi / no)
+    MEDIACENTER="no"
+
+  # Additional packages to add to the image
+    ADDITIONAL_PACKAGES+=" theater_thin"
+

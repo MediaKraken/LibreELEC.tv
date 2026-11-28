@@ -17,6 +17,12 @@
   # Windowmanager to use (fluxbox / weston / no)
     WINDOWMANAGER="no"
 
+  # Mediacenter to use (kodi / no)
+    MEDIACENTER="no"
+
+  # Additional packages to add to the image
+    ADDITIONAL_PACKAGES+=" theater_thin"
+
   # KODI Player implementation to use (default / mesa)
     KODIPLAYER_DRIVER="mesa"
 
